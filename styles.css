@@ -21,11 +21,9 @@
   --cover:#0B6BFF;
   --cover-2:#0A5CE0;
 
-  /* 커버 콜라주 — 오브젝트는 전부 이 카드 치수를 기준으로 배치된다 */
+  /* 커버 중앙 허브 카드 치수 */
   --card-w:25rem;
   --card-h:15rem;
-  --cover-gap:2rem;
-  --cover-rot:-30deg;
 
   --wrap:1120px;
   --gut:160px;
@@ -109,86 +107,68 @@ hr{border:0}
 .pin--ring{background:transparent;border:1.5px solid var(--muted);box-shadow:none;width:8px;height:8px}
 
 /* =========================================================
-   01. COVER  (meganmagic 방식)
-   - 높이는 정확히 한 화면(100svh)
-   - 콜라주 전체를 --cover-rot 만큼 회전
-   - 오브젝트는 중앙 카드 치수(--card-w/--card-h)를 기준으로 배치되므로
-     변수 하나만 바꾸면 구성 전체가 같이 재배치된다
+   01. COVER — 연결 그래프
+   10개 노드가 선으로 이어지고, 중앙 카드가 허브 역할을 한다.
+   선은 로드 시 순차적으로 그려지고, 일부 선 위로 신호가 흐른다.
    ========================================================= */
 .cover{
   position:relative;
   height:100svh;min-height:32rem;
-  background:linear-gradient(160deg,var(--cover) 0%,var(--cover-2) 100%);
+  background:
+    radial-gradient(120% 90% at 50% 45%,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 60%),
+    linear-gradient(160deg,var(--cover) 0%,var(--cover-2) 100%);
   overflow:hidden;
 }
-.cover__stage{
-  position:absolute;left:50%;top:50%;
-  width:170vmax;height:170vmax;
-  transform:translate(-50%,-50%) rotate(var(--cover-rot));
-}
 
-/* --- 오브젝트 공통 --- */
-.obj{
-  position:absolute;border-radius:16px;
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.22);
-  box-shadow:0 30px 60px rgba(0,30,80,.16);
-}
-.obj__label{display:block;color:rgba(255,255,255,.72);font-size:14px;font-weight:700;text-align:right;margin-bottom:16px}
-.obj__clip{display:block;width:36px;height:8px;border-radius:4px;background:rgba(255,255,255,.4);margin:0 auto 18px}
-.obj__avatar{display:block;width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.4);margin:0 auto 14px}
+/* --- 그래프 --- */
+.cover__graph{position:absolute;inset:0;width:100%;height:100%}
 
-/* --- 이력서 시트: 카드의 좌측 상단 --- */
-.obj--resume{
-  width:28rem;height:20.5rem;padding:28px;
-  right:calc(50% + var(--card-w) / 2 + var(--cover-gap));
-  bottom:calc(50% + var(--card-h) / 2 + var(--cover-gap));
+.cover__graph .edge{
+  fill:none;
+  stroke:rgba(255,255,255,.38);
+  stroke-width:1.4;
+  stroke-linecap:round;
+  stroke-dasharray:var(--len,600);
+  stroke-dashoffset:var(--len,600);
+  animation:edge-draw .9s var(--ease) forwards;
+  animation-delay:calc(var(--i) * 70ms);
 }
-.obj--resume i{display:block;height:7px;border-radius:4px;background:rgba(255,255,255,.3);margin-bottom:13px}
-.obj--resume i:nth-of-type(2){width:72%}
-.obj--resume i:nth-of-type(4){width:54%}
-.obj--resume i:nth-of-type(6){width:66%}
-.obj--resume i:nth-of-type(7){width:38%}
+@keyframes edge-draw{to{stroke-dashoffset:0}}
 
-/* --- 사원증 --- */
-.obj--badge{width:13rem;height:23rem;padding:26px 18px;text-align:center}
-.obj--badge b{display:block;color:rgba(255,255,255,.82);font-size:13px}
-.obj--badge small{display:block;color:rgba(255,255,255,.58);font-size:10px;margin-top:5px}
-.obj--badge-a{
-  left:calc(50% + var(--card-w) / 2 + var(--cover-gap));
-  bottom:calc(50% + var(--card-h) / 2 + var(--cover-gap));
+.cover__graph .node{
+  opacity:0;
+  transform-box:fill-box;transform-origin:center;
+  animation:node-pop .5s var(--ease) forwards;
+  animation-delay:calc(600ms + var(--i) * 80ms);
 }
-.obj--badge-b{
-  right:calc(50% + var(--card-w) / 2 + var(--cover-gap));
-  top:calc(50% + var(--card-h) / 2 + var(--cover-gap));
-}
+@keyframes node-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
 
-/* --- 폴더 --- */
-.obj--folder{width:17.5rem;height:12.5rem;border-radius:6px 18px 18px 18px}
-.obj--folder::before{
-  content:"";position:absolute;left:-1px;top:-14px;width:46%;height:17px;
-  background:rgba(255,255,255,.15);
-  border:1px solid rgba(255,255,255,.22);border-bottom:0;
-  border-radius:8px 12px 0 0;
+.cover__graph .dot{fill:#fff}
+.cover__graph .halo{
+  fill:rgba(255,255,255,.12);
+  stroke:rgba(255,255,255,.45);stroke-width:1.2;
 }
-.obj--folder-a{
-  left:calc(50% + var(--card-w) / 2 + var(--cover-gap));
-  top:calc(50% + var(--card-h) / 2 + var(--cover-gap));
+.cover__graph text{
+  fill:rgba(255,255,255,.82);
+  font-size:15px;font-weight:600;text-anchor:middle;
+  font-family:inherit;letter-spacing:-.01em;
 }
-.obj--folder-b{
-  left:calc(50% + var(--card-w) / 2 + var(--cover-gap) + 19.5rem);
-  top:calc(50% - 6.5rem);
-}
+.cover__graph .pulse{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
 
-/* --- 중앙 인사 카드: 콜라주의 기준점 --- */
+/* --- 중앙 허브 카드 --- */
 .cover__card{
   position:absolute;left:50%;top:50%;
   transform:translate(-50%,-50%);
   width:var(--card-w);min-height:var(--card-h);
   display:flex;flex-direction:column;justify-content:space-between;gap:28px;
   background:#fff;color:#0E1626;
-  border-radius:18px;padding:34px 32px 28px;
-  box-shadow:0 44px 90px rgba(0,30,80,.26);
+  border-radius:20px;padding:34px 32px 28px;
+  box-shadow:0 44px 90px rgba(0,30,80,.3);
+  opacity:0;animation:card-pop .6s var(--ease) .35s forwards;
+}
+@keyframes card-pop{
+  from{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
 .cover__greet{font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.55;letter-spacing:-.02em}
 .cover__greet strong{color:var(--cover);font-weight:800}
@@ -204,10 +184,10 @@ hr{border:0}
 }
 .cover__cta:hover{background:#0E1626}
 
-/* --- 상·하단 그라데이션 마스크: 커버와 다음 섹션의 경계를 부드럽게 --- */
-.cover__mask{position:absolute;left:0;width:100%;height:255px;pointer-events:none}
-.cover__mask--top{top:0;background:linear-gradient(rgba(11,107,255,.7),rgba(11,107,255,0))}
-.cover__mask--bottom{bottom:0;background:linear-gradient(to top,rgba(11,107,255,.7),rgba(11,107,255,0))}
+/* --- 상·하단 마스크 --- */
+.cover__mask{position:absolute;left:0;width:100%;height:170px;pointer-events:none}
+.cover__mask--top{top:0;background:linear-gradient(rgba(11,107,255,.55),rgba(11,107,255,0))}
+.cover__mask--bottom{bottom:0;background:linear-gradient(to top,rgba(10,92,224,.6),rgba(10,92,224,0))}
 
 .cover__scroll{
   position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
@@ -471,10 +451,8 @@ hr{border:0}
   .wrap{width:calc(100% - 48px)}
   .sec{padding:76px 0}
   .cover__card{padding:28px 24px 22px}
-  .obj--resume{width:20rem;height:15rem;padding:22px}
-  .obj--badge{width:9rem;height:12.5rem;padding:18px 14px}
-  .obj--folder{width:12rem;height:9.5rem}
-  .obj--folder-b{display:none}
+  .cover__graph text{font-size:21px}
+  .cover__graph .halo{r:24}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
@@ -494,11 +472,14 @@ hr{border:0}
 }
 
 @media (max-width:511px){
-  :root{--card-w:20rem;--card-h:12.5rem;--cover-gap:1.5rem}
+  :root{--card-w:20rem;--card-h:12.5rem}
 }
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .reveal,.reveal--up,.reveal--left,.reveal--from-l,.reveal--from-r,.reveal--section{opacity:1;transform:none}
+  .cover__graph .edge{stroke-dashoffset:0}
+  .cover__graph .node{opacity:1;transform:none}
+  .cover__card{opacity:1;transform:translate(-50%,-50%)}
 }
