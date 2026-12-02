@@ -20,7 +20,7 @@
 
   // 노드와 라벨이 모두 들어가는 영역. 화면 비율에 맞춰 이 영역을 넓혀
   // viewBox 를 다시 잡으면, 어떤 비율에서도 10개 노드가 잘리지 않는다.
-  const GRAPH_BOX = { x: 20, y: 50, w: 1160, h: 700 };
+  const GRAPH_BOX = { x: 120, y: 60, w: 1360, h: 620 };
 
   const fitGraph = () => {
     if (!graph) return;

@@ -107,53 +107,100 @@ hr{border:0}
 .pin--ring{background:transparent;border:1.5px solid var(--muted);box-shadow:none;width:8px;height:8px}
 
 /* =========================================================
-   01. COVER — 연결 그래프
-   10개 노드가 선으로 이어지고, 중앙 카드가 허브 역할을 한다.
-   선은 로드 시 순차적으로 그려지고, 일부 선 위로 신호가 흐른다.
+   01. COVER — 우주 공간 + 행성 노드 그래프
+   하늘 / 별 / 행성 / 그래프 / 격납고 실루엣 / 카드 순으로 쌓인다.
+   행성과 실루엣은 뷰포트 기준이라 어떤 화면 비율에서도 바닥에 붙는다.
    ========================================================= */
 .cover{
   position:relative;
-  height:100svh;min-height:32rem;
-  background:
-    radial-gradient(120% 90% at 50% 45%,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 60%),
-    linear-gradient(160deg,var(--cover) 0%,var(--cover-2) 100%);
+  height:100svh;min-height:34rem;
   overflow:hidden;
+  background:
+    radial-gradient(130% 80% at 50% 108%,rgba(56,120,180,.30) 0%,rgba(56,120,180,0) 58%),
+    linear-gradient(180deg,#03050A 0%,#05080F 38%,#070D18 70%,#091220 100%);
+}
+
+/* --- 별 --- */
+.cover__stars{position:absolute;inset:0;width:100%;height:100%}
+.cover__stars .tw{animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--t,0s)}
+@keyframes twinkle{0%,100%{opacity:inherit}50%{opacity:.15}}
+
+/* --- 행성: 화면 하단에 걸치는 거대한 구 --- */
+.planet{
+  position:absolute;left:50%;top:66svh;
+  width:210vw;min-width:1100px;aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(26% 9% at 24% 13%,rgba(214,236,252,.30) 0%,rgba(214,236,252,0) 70%),
+    radial-gradient(18% 6% at 44% 10%,rgba(224,242,255,.26) 0%,rgba(224,242,255,0) 70%),
+    radial-gradient(30% 11% at 66% 14%,rgba(198,228,248,.22) 0%,rgba(198,228,248,0) 72%),
+    radial-gradient(15% 5% at 80% 12%,rgba(224,242,255,.20) 0%,rgba(224,242,255,0) 70%),
+    radial-gradient(34% 14% at 38% 20%,rgba(130,180,215,.18) 0%,rgba(130,180,215,0) 75%),
+    radial-gradient(42% 30% at 32% 16%,rgba(176,214,240,.16) 0%,rgba(176,214,240,0) 70%),
+    radial-gradient(120% 100% at 50% 8%,#1B3F5C 0%,#123049 28%,#0B2034 52%,#061320 76%,#030A12 100%);
+  box-shadow:0 -10px 160px 20px rgba(110,180,255,.14);
+}
+/* 대기 림라이트: 위쪽 가장자리만 밝게 */
+.planet__rim{
+  position:absolute;inset:-3px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,0) 97.4%,rgba(198,232,255,.82) 98.9%,rgba(0,0,0,0) 100%);
+  -webkit-mask-image:linear-gradient(#000 0 7%,rgba(0,0,0,.25) 13%,transparent 22%);
+          mask-image:linear-gradient(#000 0 7%,rgba(0,0,0,.25) 13%,transparent 22%);
+  filter:blur(1px);
+}
+/* 바깥으로 번지는 대기 산란 */
+.planet__haze{
+  position:absolute;inset:-2.2vw;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(0,0,0,0) 94%,rgba(120,195,255,.34) 100%);
+  -webkit-mask-image:linear-gradient(#000 0 9%,transparent 24%);
+          mask-image:linear-gradient(#000 0 9%,transparent 24%);
+  filter:blur(14px);
 }
 
 /* --- 그래프 --- */
 .cover__graph{position:absolute;inset:0;width:100%;height:100%}
 
 .cover__graph .edge{
-  fill:none;
-  stroke:rgba(255,255,255,.38);
-  stroke-width:1.4;
-  stroke-linecap:round;
-  stroke-dasharray:var(--len,600);
-  stroke-dashoffset:var(--len,600);
-  animation:edge-draw .9s var(--ease) forwards;
+  fill:none;stroke:rgba(150,200,255,.30);stroke-width:1.1;stroke-linecap:round;
+  stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);
+  animation:edge-draw 1s var(--ease) forwards;
   animation-delay:calc(var(--i) * 70ms);
 }
 @keyframes edge-draw{to{stroke-dashoffset:0}}
 
 .cover__graph .node{
-  opacity:0;
-  transform-box:fill-box;transform-origin:center;
-  animation:node-pop .5s var(--ease) forwards;
-  animation-delay:calc(600ms + var(--i) * 80ms);
+  opacity:0;transform-box:fill-box;transform-origin:center;
+  animation:node-pop .55s var(--ease) forwards;
+  animation-delay:calc(680ms + var(--i) * 85ms);
 }
-@keyframes node-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes node-pop{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
 
-.cover__graph .dot{fill:#fff}
-.cover__graph .halo{
-  fill:rgba(255,255,255,.12);
-  stroke:rgba(255,255,255,.45);stroke-width:1.2;
-}
+.cover__graph .ring{fill:none;stroke-width:1.6;opacity:.6}
+.cover__graph .term{mix-blend-mode:multiply}
+.cover__graph .spec{filter:blur(.4px)}
 .cover__graph text{
-  fill:rgba(255,255,255,.82);
+  fill:rgba(226,238,255,.85);
   font-size:15px;font-weight:600;text-anchor:middle;
   font-family:inherit;letter-spacing:-.01em;
+  paint-order:stroke;stroke:rgba(3,6,12,.75);stroke-width:3px;stroke-linejoin:round;
 }
-.cover__graph .pulse{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}
+.cover__graph .pulse{fill:#EAF6FF;filter:drop-shadow(0 0 7px rgba(170,215,255,.95))}
+
+/* 행성 노드가 천천히 떠 있는 느낌 */
+.cover__graph .node .sphere,
+.cover__graph .node .spec,
+.cover__graph .node .ring{animation:float 9s ease-in-out infinite;animation-delay:calc(var(--i) * -900ms)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* --- 격납고 실루엣: 보는 사람이 안에서 내다보는 느낌 --- */
+.bay{position:absolute;inset:0;pointer-events:none}
+.bay__wall{position:absolute;top:0;bottom:0;width:9vw;max-width:150px}
+.bay__wall--l{left:0;background:linear-gradient(90deg,#000207 0%,rgba(1,4,9,.55) 48%,rgba(1,4,9,0) 100%)}
+.bay__wall--r{right:0;background:linear-gradient(270deg,#000207 0%,rgba(1,4,9,.55) 48%,rgba(1,4,9,0) 100%)}
+.bay__floor{
+  position:absolute;left:0;right:0;bottom:0;height:16vh;min-height:90px;
+  background:linear-gradient(180deg,rgba(2,5,10,0) 0%,rgba(2,5,10,.75) 42%,#05080F 78%,var(--bg) 100%);
+}
 
 /* --- 중앙 허브 카드 --- */
 .cover__card{
@@ -161,42 +208,41 @@ hr{border:0}
   transform:translate(-50%,-50%);
   width:var(--card-w);min-height:var(--card-h);
   display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  background:#fff;color:#0E1626;
-  border-radius:20px;padding:34px 32px 28px;
-  box-shadow:0 44px 90px rgba(0,30,80,.3);
-  opacity:0;animation:card-pop .6s var(--ease) .35s forwards;
+  padding:34px 32px 28px;border-radius:20px;
+  color:#EAF1FB;
+  background:linear-gradient(165deg,rgba(26,42,66,.72) 0%,rgba(10,18,32,.68) 100%);
+  border:1px solid rgba(160,200,255,.22);
+  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(200,228,255,.18);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  opacity:0;animation:card-pop .65s var(--ease) .4s forwards;
 }
 @keyframes card-pop{
-  from{opacity:0;transform:translate(-50%,-50%) scale(.94)}
+  from{opacity:0;transform:translate(-50%,-50%) scale(.95)}
   to{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
 .cover__greet{font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.55;letter-spacing:-.02em}
-.cover__greet strong{color:var(--cover);font-weight:800}
+.cover__greet strong{color:#8FC6FF;font-weight:800}
 .cover__foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .cover__spark{
-  width:26px;height:26px;flex:none;background:var(--cover);
+  width:26px;height:26px;flex:none;background:#8FC6FF;
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
+  filter:drop-shadow(0 0 8px rgba(143,198,255,.8));
 }
 .cover__cta{
   display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;
-  background:var(--cover);color:#fff;font-size:13px;font-weight:700;
-  transition:.25s var(--ease);
+  background:rgba(143,198,255,.14);border:1px solid rgba(160,200,255,.45);
+  color:#DCEBFF;font-size:13px;font-weight:700;transition:.25s var(--ease);
 }
-.cover__cta:hover{background:#0E1626}
-
-/* --- 상·하단 마스크 --- */
-.cover__mask{position:absolute;left:0;width:100%;height:170px;pointer-events:none}
-.cover__mask--top{top:0;background:linear-gradient(rgba(11,107,255,.55),rgba(11,107,255,0))}
-.cover__mask--bottom{bottom:0;background:linear-gradient(to top,rgba(10,92,224,.6),rgba(10,92,224,0))}
+.cover__cta:hover{background:#8FC6FF;border-color:#8FC6FF;color:#06101F}
 
 .cover__scroll{
-  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
-  color:rgba(255,255,255,.8);font-size:11px;font-weight:700;letter-spacing:.14em;
+  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
+  color:rgba(214,232,255,.75);font-size:11px;font-weight:700;letter-spacing:.14em;
 }
 .cover__scroll span{display:block;animation:bob 2s var(--ease) infinite}
 .cover__scroll::after{
   content:"";display:block;width:1px;height:28px;margin:8px auto 0;
-  background:linear-gradient(rgba(255,255,255,.75),transparent);
+  background:linear-gradient(rgba(214,232,255,.7),transparent);
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
@@ -451,8 +497,9 @@ hr{border:0}
   .wrap{width:calc(100% - 48px)}
   .sec{padding:76px 0}
   .cover__card{padding:28px 24px 22px}
-  .cover__graph text{font-size:21px}
-  .cover__graph .halo{r:24}
+  .cover__graph text{font-size:20px;stroke-width:4px}
+  .bay__wall{width:7vw}
+  .planet{top:70svh;width:300vw}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
@@ -482,4 +529,5 @@ hr{border:0}
   .cover__graph .edge{stroke-dashoffset:0}
   .cover__graph .node{opacity:1;transform:none}
   .cover__card{opacity:1;transform:translate(-50%,-50%)}
+  .cover__stars .tw{animation:none}
 }
