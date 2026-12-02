@@ -197,7 +197,12 @@ hr{border:0}
   height:100%;
   display:flex;align-items:flex-end;justify-content:center;
   padding:0 15px;
+  /* 칸마다 소실점을 따로 둬서, 각 책이 제자리에서 정면으로 나온다 */
+  perspective:820px;
+  perspective-origin:50% 62%;
 }
+/* 앞으로 나온 책이 옆 칸을 덮도록 */
+.slot:hover,.slot:active,.slot:focus-within{z-index:3}
 /* 서랍 정리용 칸막이 — 윗면은 밝고 옆면은 어둡게 해서 두께가 보이도록 */
 .slot + .slot::before{
   content:"";position:absolute;left:-2px;top:0;bottom:-1px;width:4px;
@@ -217,7 +222,8 @@ hr{border:0}
     linear-gradient(100deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 34%,rgba(0,0,0,.10) 72%,rgba(0,0,0,.28) 100%),
     linear-gradient(180deg,var(--c) 0%,var(--c2) 100%);
   box-shadow:0 10px 18px -8px rgba(0,0,0,.7);
-  transition:transform .32s var(--ease),box-shadow .32s var(--ease);
+  transform-origin:50% 100%;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
 }
 /* 책등 장식 밴드 */
 .item::before,.item::after{
@@ -235,12 +241,14 @@ hr{border:0}
   word-break:keep-all;
 }
 
-/* 꺼내지려는 상태 */
+/* 꺼내지려는 상태 — 위로 솟는 대신 정면으로 나온다.
+   translateZ 는 perspective(820px) 때문에 820/(820-140) = 약 1.21배로
+   커진다. 축이 바닥이라 밑면은 선반에 붙은 채 위·옆으로만 커진다. */
 .slot:hover .item,
 .slot:active .item,
 .slot:focus-within .item{
-  transform:translateY(-42px);
-  box-shadow:0 30px 40px -12px rgba(0,0,0,.82);
+  transform:translateZ(140px);
+  box-shadow:0 34px 48px -14px rgba(0,0,0,.85);
 }
 
 /* 바닥판 */
@@ -594,11 +602,12 @@ hr{border:0}
   .item{min-width:96px}
   .item__label{font-size:14px}
   .shelf__row{height:clamp(196px,27vh,240px)}
-  .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-30px)}
+  .slot{perspective:620px}
+  .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateZ(86px)}
   .whale{left:6px;bottom:24px;width:112px}
   /* 변형은 위 규칙의 left 를 다시 받으므로 명시적으로 되돌린다
      (left 와 right 가 함께 잡히면 left 가 이긴다) */
-  .whale--surface{left:auto;right:2px;top:2px;bottom:auto;width:84px}
+  .whale--surface{left:auto;right:12px;top:2px;bottom:auto;width:84px}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
