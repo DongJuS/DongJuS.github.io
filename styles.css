@@ -162,7 +162,7 @@ hr{border:0}
 .shelf__row{
   position:relative;
   display:flex;align-items:flex-end;
-  height:clamp(190px,26vh,250px);
+  height:clamp(212px,30vh,278px);
 }
 .shelf__row::before,.shelf__row::after{
   content:"";position:absolute;top:0;bottom:-1px;width:4px;z-index:1;
@@ -176,7 +176,7 @@ hr{border:0}
   flex:1 1 0;min-width:0;
   height:100%;
   display:flex;align-items:flex-end;justify-content:center;
-  padding:0 10px;
+  padding:0 15px;
 }
 /* 서랍 정리용 칸막이 — 윗면은 밝고 옆면은 어둡게 해서 두께가 보이도록 */
 .slot + .slot::before{
@@ -190,7 +190,7 @@ hr{border:0}
 /* 칸에 꽂힌 것 (책등) */
 .item{
   position:relative;
-  width:100%;height:var(--h,190px);
+  width:100%;max-width:134px;height:var(--h,190px);
   border-radius:4px 4px 2px 2px;
   display:flex;align-items:center;justify-content:center;
   background:
@@ -204,14 +204,15 @@ hr{border:0}
   content:"";position:absolute;left:12%;right:12%;height:1px;
   background:rgba(255,255,255,.34);
 }
-.item::before{top:16px}
-.item::after{bottom:18px}
+.item::before{top:20px}
+.item::after{bottom:22px}
 
 .item__label{
-  writing-mode:vertical-rl;text-orientation:mixed;
-  font-size:clamp(11px,1.05vw,14px);font-weight:700;letter-spacing:.02em;
-  color:rgba(255,255,255,.95);
-  text-shadow:0 1px 2px rgba(0,0,0,.45);
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-size:clamp(14px,1.45vw,19px);font-weight:700;letter-spacing:.08em;
+  line-height:1.25;
+  color:#fff;
+  text-shadow:0 1px 3px rgba(0,0,0,.55);
   white-space:nowrap;
 }
 
@@ -219,8 +220,8 @@ hr{border:0}
 .slot:hover .item,
 .slot:active .item,
 .slot:focus-within .item{
-  transform:translateY(-34px);
-  box-shadow:0 26px 34px -12px rgba(0,0,0,.8);
+  transform:translateY(-42px);
+  box-shadow:0 30px 40px -12px rgba(0,0,0,.82);
 }
 
 /* 바닥판 */
@@ -502,11 +503,11 @@ hr{border:0}
   .wrap{width:calc(100% - 48px)}
   .sec{padding:76px 0}
   .cover{padding:80px 16px 96px;gap:36px}
-  .shelf__case{padding:0 4px}
-  .slot{padding:0 5px}
-  .item__label{font-size:11px}
-  .shelf__row{height:clamp(170px,24vh,210px)}
-  .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-24px)}
+  .shelf__case{padding:0 6px}
+  .slot{padding:0 7px}
+  .item__label{font-size:14px;letter-spacing:.06em}
+  .shelf__row{height:clamp(196px,27vh,240px)}
+  .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-30px)}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
