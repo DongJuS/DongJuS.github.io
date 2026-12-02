@@ -21,10 +21,6 @@
   --cover:#0B6BFF;
   --cover-2:#0A5CE0;
 
-  /* 커버 중앙 허브 카드 치수 */
-  --card-w:25rem;
-  --card-h:15rem;
-
   --wrap:1120px;
   --gut:160px;
   --r-s:8px;
@@ -107,142 +103,151 @@ hr{border:0}
 .pin--ring{background:transparent;border:1.5px solid var(--muted);box-shadow:none;width:8px;height:8px}
 
 /* =========================================================
-   01. COVER — 우주 공간 + 행성 노드 그래프
-   하늘 / 별 / 행성 / 그래프 / 격납고 실루엣 / 카드 순으로 쌓인다.
-   행성과 실루엣은 뷰포트 기준이라 어떤 화면 비율에서도 바닥에 붙는다.
+   01. COVER — 가로 1단 수납장 (전면 책장)
+   칸막이로 나뉜 한 줄짜리 수납장. 칸에 커서를 올리면
+   안에 꽂힌 것이 위로 올라와 꺼내지려는 상태가 된다.
    ========================================================= */
 .cover{
   position:relative;
-  height:100svh;min-height:34rem;
+  min-height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(40px,6vh,76px);
+  padding:96px 24px 110px;
   overflow:hidden;
+  background:linear-gradient(180deg,#0D1422 0%,#121A2B 58%,#0A101B 100%);
+}
+/* 벽·바닥 분위기 */
+.cover__room{
+  position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(130% 80% at 50% 108%,rgba(56,120,180,.30) 0%,rgba(56,120,180,0) 58%),
-    linear-gradient(180deg,#03050A 0%,#05080F 38%,#070D18 70%,#091220 100%);
+    radial-gradient(90% 60% at 50% 18%,rgba(120,165,230,.14) 0%,rgba(120,165,230,0) 62%),
+    radial-gradient(120% 50% at 50% 100%,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%);
 }
 
-/* --- 별 --- */
-.cover__stars{position:absolute;inset:0;width:100%;height:100%}
-.cover__stars .tw{animation:twinkle var(--d,4s) ease-in-out infinite;animation-delay:var(--t,0s)}
-@keyframes twinkle{0%,100%{opacity:inherit}50%{opacity:.15}}
-
-/* --- 행성: 화면 하단에 걸치는 거대한 구 --- */
-.planet{
-  position:absolute;left:50%;top:66svh;
-  width:210vw;min-width:1100px;aspect-ratio:1;transform:translateX(-50%);
-  border-radius:50%;
-  background:
-    radial-gradient(26% 9% at 24% 13%,rgba(214,236,252,.30) 0%,rgba(214,236,252,0) 70%),
-    radial-gradient(18% 6% at 44% 10%,rgba(224,242,255,.26) 0%,rgba(224,242,255,0) 70%),
-    radial-gradient(30% 11% at 66% 14%,rgba(198,228,248,.22) 0%,rgba(198,228,248,0) 72%),
-    radial-gradient(15% 5% at 80% 12%,rgba(224,242,255,.20) 0%,rgba(224,242,255,0) 70%),
-    radial-gradient(34% 14% at 38% 20%,rgba(130,180,215,.18) 0%,rgba(130,180,215,0) 75%),
-    radial-gradient(42% 30% at 32% 16%,rgba(176,214,240,.16) 0%,rgba(176,214,240,0) 70%),
-    radial-gradient(120% 100% at 50% 8%,#1B3F5C 0%,#123049 28%,#0B2034 52%,#061320 76%,#030A12 100%);
-  box-shadow:0 -10px 160px 20px rgba(110,180,255,.14);
+/* --- 인사 --- */
+.cover__intro{position:relative;text-align:center;max-width:46rem}
+.cover__greet{
+  font-size:clamp(23px,3.4vw,38px);font-weight:700;line-height:1.5;letter-spacing:-.025em;
+  text-wrap:balance;
 }
-/* 대기 림라이트: 위쪽 가장자리만 밝게 */
-.planet__rim{
-  position:absolute;inset:-3px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,0) 97.4%,rgba(198,232,255,.82) 98.9%,rgba(0,0,0,0) 100%);
-  -webkit-mask-image:linear-gradient(#000 0 7%,rgba(0,0,0,.25) 13%,transparent 22%);
-          mask-image:linear-gradient(#000 0 7%,rgba(0,0,0,.25) 13%,transparent 22%);
-  filter:blur(1px);
-}
-/* 바깥으로 번지는 대기 산란 */
-.planet__haze{
-  position:absolute;inset:-2.2vw;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(0,0,0,0) 94%,rgba(120,195,255,.34) 100%);
-  -webkit-mask-image:linear-gradient(#000 0 9%,transparent 24%);
-          mask-image:linear-gradient(#000 0 9%,transparent 24%);
-  filter:blur(14px);
-}
-
-/* --- 그래프 --- */
-.cover__graph{position:absolute;inset:0;width:100%;height:100%}
-
-.cover__graph .edge{
-  fill:none;stroke:rgba(150,200,255,.30);stroke-width:1.1;stroke-linecap:round;
-  stroke-dasharray:var(--len,600);stroke-dashoffset:var(--len,600);
-  animation:edge-draw 1s var(--ease) forwards;
-  animation-delay:calc(var(--i) * 70ms);
-}
-@keyframes edge-draw{to{stroke-dashoffset:0}}
-
-.cover__graph .node{
-  opacity:0;transform-box:fill-box;transform-origin:center;
-  animation:node-pop .55s var(--ease) forwards;
-  animation-delay:calc(680ms + var(--i) * 85ms);
-}
-@keyframes node-pop{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
-
-.cover__graph .ring{fill:none;stroke-width:1.6;opacity:.6}
-.cover__graph .term{mix-blend-mode:multiply}
-.cover__graph .spec{filter:blur(.4px)}
-.cover__graph text{
-  fill:rgba(226,238,255,.85);
-  font-size:15px;font-weight:600;text-anchor:middle;
-  font-family:inherit;letter-spacing:-.01em;
-  paint-order:stroke;stroke:rgba(3,6,12,.75);stroke-width:3px;stroke-linejoin:round;
-}
-.cover__graph .pulse{fill:#EAF6FF;filter:drop-shadow(0 0 7px rgba(170,215,255,.95))}
-
-/* 행성 노드가 천천히 떠 있는 느낌 */
-.cover__graph .node .sphere,
-.cover__graph .node .spec,
-.cover__graph .node .ring{animation:float 9s ease-in-out infinite;animation-delay:calc(var(--i) * -900ms)}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-
-/* --- 격납고 실루엣: 보는 사람이 안에서 내다보는 느낌 --- */
-.bay{position:absolute;inset:0;pointer-events:none}
-.bay__wall{position:absolute;top:0;bottom:0;width:9vw;max-width:150px}
-.bay__wall--l{left:0;background:linear-gradient(90deg,#000207 0%,rgba(1,4,9,.55) 48%,rgba(1,4,9,0) 100%)}
-.bay__wall--r{right:0;background:linear-gradient(270deg,#000207 0%,rgba(1,4,9,.55) 48%,rgba(1,4,9,0) 100%)}
-.bay__floor{
-  position:absolute;left:0;right:0;bottom:0;height:16vh;min-height:90px;
-  background:linear-gradient(180deg,rgba(2,5,10,0) 0%,rgba(2,5,10,.75) 42%,#05080F 78%,var(--bg) 100%);
-}
-
-/* --- 중앙 허브 카드 --- */
-.cover__card{
-  position:absolute;left:50%;top:50%;
-  transform:translate(-50%,-50%);
-  width:var(--card-w);min-height:var(--card-h);
-  display:flex;flex-direction:column;justify-content:space-between;gap:28px;
-  padding:34px 32px 28px;border-radius:20px;
-  color:#EAF1FB;
-  background:linear-gradient(165deg,rgba(26,42,66,.72) 0%,rgba(10,18,32,.68) 100%);
-  border:1px solid rgba(160,200,255,.22);
-  box-shadow:0 40px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(200,228,255,.18);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  opacity:0;animation:card-pop .65s var(--ease) .4s forwards;
-}
-@keyframes card-pop{
-  from{opacity:0;transform:translate(-50%,-50%) scale(.95)}
-  to{opacity:1;transform:translate(-50%,-50%) scale(1)}
-}
-.cover__greet{font-size:clamp(19px,1.7vw,25px);font-weight:600;line-height:1.55;letter-spacing:-.02em}
-.cover__greet strong{color:#8FC6FF;font-weight:800}
-.cover__foot{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.cover__spark{
-  width:26px;height:26px;flex:none;background:#8FC6FF;
-  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);
-  filter:drop-shadow(0 0 8px rgba(143,198,255,.8));
-}
+.cover__greet strong{color:var(--accent-2);font-weight:800}
+.cover__sub{margin-top:14px;color:var(--muted);font-size:clamp(13px,1.3vw,15px)}
 .cover__cta{
-  display:inline-flex;align-items:center;padding:10px 20px;border-radius:999px;
-  background:rgba(143,198,255,.14);border:1px solid rgba(160,200,255,.45);
+  display:inline-flex;align-items:center;margin-top:26px;
+  padding:12px 26px;border-radius:999px;
+  background:rgba(96,165,250,.12);border:1px solid rgba(144,190,255,.42);
   color:#DCEBFF;font-size:13px;font-weight:700;transition:.25s var(--ease);
 }
-.cover__cta:hover{background:#8FC6FF;border-color:#8FC6FF;color:#06101F}
+.cover__cta:hover{background:var(--accent-2);border-color:var(--accent-2);color:#06101F}
+
+/* --- 수납장 --- */
+.shelf{position:relative;width:min(100% - 8px,1240px)}
+
+/* 본체: 뒤판 + 좌우 측판 */
+.shelf__case{
+  position:relative;
+  border:1px solid rgba(160,195,250,.16);
+  border-bottom:0;
+  border-radius:10px 10px 0 0;
+  background:
+    linear-gradient(180deg,rgba(6,10,18,.75) 0%,rgba(10,16,28,.5) 42%,rgba(6,10,18,.8) 100%),
+    linear-gradient(180deg,#141C2E 0%,#0E1524 100%);
+  box-shadow:
+    inset 0 18px 30px -16px rgba(0,0,0,.85),
+    inset 0 -24px 34px -18px rgba(0,0,0,.9);
+  padding:0 10px;
+}
+
+/* 칸: 칸막이로 구분되는 한 줄 */
+.shelf__row{
+  position:relative;
+  display:flex;align-items:flex-end;
+  height:clamp(190px,26vh,250px);
+}
+.shelf__row::before,.shelf__row::after{
+  content:"";position:absolute;top:0;bottom:-1px;width:4px;z-index:1;
+  border-radius:2px 2px 0 0;
+  background:linear-gradient(180deg,#A7C4EA 0%,#5A7399 16%,#1D2840 46%,#070C15 100%);
+}
+.shelf__row::before{left:-6px}
+.shelf__row::after{right:-6px}
+.slot{
+  position:relative;
+  flex:1 1 0;min-width:0;
+  height:100%;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0 10px;
+}
+/* 서랍 정리용 칸막이 — 윗면은 밝고 옆면은 어둡게 해서 두께가 보이도록 */
+.slot + .slot::before{
+  content:"";position:absolute;left:-2px;top:0;bottom:-1px;width:4px;
+  border-radius:2px 2px 0 0;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.30) 0 1px,rgba(0,0,0,0) 1px calc(100% - 1px),rgba(0,0,0,.55) calc(100% - 1px) 100%),
+    linear-gradient(180deg,#A7C4EA 0%,#5A7399 16%,#1D2840 46%,#070C15 100%);
+}
+
+/* 칸에 꽂힌 것 (책등) */
+.item{
+  position:relative;
+  width:100%;height:var(--h,190px);
+  border-radius:4px 4px 2px 2px;
+  display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 34%,rgba(0,0,0,.10) 72%,rgba(0,0,0,.28) 100%),
+    linear-gradient(180deg,var(--c) 0%,var(--c2) 100%);
+  box-shadow:0 10px 18px -8px rgba(0,0,0,.7);
+  transition:transform .32s var(--ease),box-shadow .32s var(--ease);
+}
+/* 책등 장식 밴드 */
+.item::before,.item::after{
+  content:"";position:absolute;left:12%;right:12%;height:1px;
+  background:rgba(255,255,255,.34);
+}
+.item::before{top:16px}
+.item::after{bottom:18px}
+
+.item__label{
+  writing-mode:vertical-rl;text-orientation:mixed;
+  font-size:clamp(11px,1.05vw,14px);font-weight:700;letter-spacing:.02em;
+  color:rgba(255,255,255,.95);
+  text-shadow:0 1px 2px rgba(0,0,0,.45);
+  white-space:nowrap;
+}
+
+/* 꺼내지려는 상태 */
+.slot:hover .item,
+.slot:active .item,
+.slot:focus-within .item{
+  transform:translateY(-34px);
+  box-shadow:0 26px 34px -12px rgba(0,0,0,.8);
+}
+
+/* 바닥판 */
+.shelf__base{
+  display:block;height:12px;
+  background:linear-gradient(180deg,#223049 0%,#16203350 60%,#0A0F1A 100%);
+  border-top:1px solid rgba(176,206,250,.3);
+}
+.shelf__plinth{
+  display:block;height:16px;margin:0 14px;
+  border-radius:0 0 8px 8px;
+  background:linear-gradient(180deg,#0C1220 0%,#070B13 100%);
+  border:1px solid rgba(160,195,250,.10);border-top:0;
+}
+.shelf__shadow{
+  display:block;height:40px;margin:6px 24px 0;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 72%);
+}
 
 .cover__scroll{
-  position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:2;
-  color:rgba(214,232,255,.75);font-size:11px;font-weight:700;letter-spacing:.14em;
+  position:absolute;left:50%;bottom:22px;transform:translateX(-50%);
+  color:rgba(214,232,255,.6);font-size:11px;font-weight:700;letter-spacing:.14em;
 }
 .cover__scroll span{display:block;animation:bob 2s var(--ease) infinite}
 .cover__scroll::after{
-  content:"";display:block;width:1px;height:28px;margin:8px auto 0;
-  background:linear-gradient(rgba(214,232,255,.7),transparent);
+  content:"";display:block;width:1px;height:24px;margin:8px auto 0;
+  background:linear-gradient(rgba(214,232,255,.6),transparent);
 }
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
@@ -496,10 +501,12 @@ hr{border:0}
 @media (max-width:720px){
   .wrap{width:calc(100% - 48px)}
   .sec{padding:76px 0}
-  .cover__card{padding:28px 24px 22px}
-  .cover__graph text{font-size:20px;stroke-width:4px}
-  .bay__wall{width:7vw}
-  .planet{top:70svh;width:300vw}
+  .cover{padding:80px 16px 96px;gap:36px}
+  .shelf__case{padding:0 4px}
+  .slot{padding:0 5px}
+  .item__label{font-size:11px}
+  .shelf__row{height:clamp(170px,24vh,210px)}
+  .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-24px)}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
@@ -518,16 +525,9 @@ hr{border:0}
   .foot__links{gap:20px;flex-wrap:wrap}
 }
 
-@media (max-width:511px){
-  :root{--card-w:20rem;--card-h:12.5rem}
-}
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .reveal,.reveal--up,.reveal--left,.reveal--from-l,.reveal--from-r,.reveal--section{opacity:1;transform:none}
-  .cover__graph .edge{stroke-dashoffset:0}
-  .cover__graph .node{opacity:1;transform:none}
-  .cover__card{opacity:1;transform:translate(-50%,-50%)}
-  .cover__stars .tw{animation:none}
+  /* 꺼내지는 동작은 transform 이라 유지하되 즉시 적용된다 */
 }
