@@ -52,3 +52,23 @@ git push origin main
 줄바꿈 : 스페이스바 *2
 ```
 
+
+---
+
+## [사이트 구조]
+
+홈(`/`)은 프로필 포트폴리오, 블로그 목록은 `/blog/`로 분리되어 있습니다.
+
+| 경로 | 파일 | 내용 |
+|---|---|---|
+| `/` | `index.html`, `styles.css`, `main.js` | 프로필 포트폴리오 (Jekyll이 처리하지 않고 그대로 서빙) |
+| `/blog/` | `blog.markdown` | 기존 Jekyll 포스트 목록 |
+| `/about/` | `about.markdown` | 소개 페이지 |
+| 포스트 | `_posts/*.md` | 기존 그대로, MathJax 레이아웃 유지 |
+
+### 프로필 내용 수정
+`index.html`의 플레이스홀더(`홍길동`, `name@email.com`, `회사명 A`, `Project A` 등)를 실제 정보로 교체하세요.
+색은 `styles.css` 맨 위 `:root`의 `--cover`, `--accent`, `--bg` 세 값만 바꾸면 전체에 반영됩니다.
+프로젝트 이미지는 `assets/`에 넣고 `<span class="pj__ph">` 자리를 `<img>`로 교체하면 됩니다.
+
+> `index.html`에는 Jekyll front matter가 없어 정적 파일로 그대로 복사됩니다. front matter를 추가하면 Jekyll이 처리하려 하니 주의하세요.
