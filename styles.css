@@ -286,6 +286,32 @@ hr{border:0}
   animation:spout-rise 2.8s ease-out infinite;
 }
 
+/* --- Projects 섹션의 두 번째 캐릭터 ---
+   같은 이미지를 좌우 반전 + 기울여 "막 수면으로 올라온" 다른 자세로 쓴다.
+   .whale__rig 에 이미 뒤뚱 애니메이션이 걸려 있어서, 반전·기울기를
+   별도 속성으로 두면 덮어쓰인다. 그래서 전용 키프레임에 함께 넣는다. --- */
+#projects{position:relative}
+.whale--surface{
+  left:auto;right:clamp(4px,3vw,52px);
+  top:clamp(10px,3vh,38px);bottom:auto;
+  width:clamp(96px,12vw,188px);
+  animation:whale-rise 4.4s ease-in-out infinite;
+}
+.whale--surface .whale__rig{
+  transform-origin:50% 70%;
+  animation:whale-surface 2.6s ease-in-out infinite;
+}
+.whale--surface .whale__spout{animation-duration:3.4s;animation-delay:.6s}
+
+@keyframes whale-rise{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+@keyframes whale-surface{
+  0%,100%{transform:scaleX(-1) rotate(10deg)}
+  50%    {transform:scaleX(-1) rotate(16deg)}
+}
+
 @keyframes whale-float{
   0%,100%{transform:translateY(0)}
   50%{transform:translateY(-8px)}
@@ -570,6 +596,9 @@ hr{border:0}
   .shelf__row{height:clamp(196px,27vh,240px)}
   .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-30px)}
   .whale{left:6px;bottom:24px;width:112px}
+  /* 변형은 위 규칙의 left 를 다시 받으므로 명시적으로 되돌린다
+     (left 와 right 가 함께 잡히면 left 가 이긴다) */
+  .whale--surface{left:auto;right:2px;top:2px;bottom:auto;width:84px}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
