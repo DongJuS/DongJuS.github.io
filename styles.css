@@ -271,27 +271,30 @@ hr{border:0}
   filter:drop-shadow(0 10px 22px rgba(110,180,250,.22));
   animation:whale-float 3.6s ease-in-out infinite;
 }
-.whale svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-24deg)}
+.whale svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-5deg)}
 
 /* 몸통: 좌우로 뒤뚱 */
 .whale__body{
-  transform-box:fill-box;transform-origin:62% 92%;
+  transform-box:fill-box;transform-origin:38% 86%;
   animation:whale-waddle 1.9s ease-in-out infinite;
 }
 /* 꼬리: 위아래로 살랑 (몸통에 붙은 지점을 축으로) */
 .whale__tail{
-  transform-box:fill-box;transform-origin:2% 88%;
+  transform-box:fill-box;transform-origin:2% 72%;
   animation:whale-tail 1.15s ease-in-out infinite;
 }
 
 .whale__ridges path{fill:none;stroke:#8FC4EC;stroke-width:2.6;stroke-linecap:round;opacity:.55}
 .whale__eye,.whale__mouth{fill:none;stroke:#3C6B92;stroke-width:3.4;stroke-linecap:round}
 .whale__blush{fill:#F2A6BD;opacity:.75}
+.whale__eye--far{opacity:.75}
+.whale__blush--far{opacity:.5}
 .whale__hole{fill:#6AA8DC;opacity:.7}
 
 /* 물줄기 */
 /* 몸통 기울기(-15deg)를 상쇄해 물줄기는 위로 솟게 한다 */
-.whale__spout{transform-box:view-box;transform-origin:78px 50px;transform:rotate(24deg)}
+/* 몸통 기울기를 상쇄해 물은 위로 솟게 한다 */
+.whale__spout{transform-box:view-box;transform-origin:84px 60px;transform:rotate(5deg) translate(9px,6px)}
 .whale__spout .sp{
   fill:none;stroke:#BBE3FA;stroke-width:4.2;stroke-linecap:round;
   animation:spout 2.4s ease-in-out infinite;

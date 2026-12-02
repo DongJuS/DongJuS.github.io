@@ -74,51 +74,60 @@
   </div>
 
   <div class="whale" aria-hidden="true">
-    <svg viewBox="0 0 210 170" role="presentation">
+    <svg viewBox="0 0 230 200" role="presentation">
       <defs>
-        <linearGradient id="whaleBody" x1="20%" y1="0%" x2="80%" y2="100%">
-          <stop offset="0%" stop-color="#BDDDF6"/>
-          <stop offset="55%" stop-color="#8FC4EC"/>
-          <stop offset="100%" stop-color="#6AA8DC"/>
+        <linearGradient id="whaleBody" x1="18%" y1="85%" x2="82%" y2="10%">
+          <stop offset="0%" stop-color="#C3E1F8"/>
+          <stop offset="48%" stop-color="#95C8EE"/>
+          <stop offset="100%" stop-color="#5E9ED4"/>
         </linearGradient>
-        <linearGradient id="whaleTail" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id="whaleTail" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7FB4E2"/>
+          <stop offset="100%" stop-color="#5A99D0"/>
+        </linearGradient>
+        <linearGradient id="whaleFin" x1="0%" y1="0%" x2="60%" y2="100%">
           <stop offset="0%" stop-color="#9ECBF0"/>
-          <stop offset="100%" stop-color="#6FACDE"/>
+          <stop offset="100%" stop-color="#6BA6DC"/>
         </linearGradient>
-        <linearGradient id="whaleBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="whaleBelly" x1="20%" y1="0%" x2="60%" y2="100%">
           <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="100%" stop-color="#E6F2FB"/>
+          <stop offset="100%" stop-color="#E4F1FB"/>
         </linearGradient>
       </defs>
 
-      <!-- 물줄기 -->
+      <!-- 물줄기 (숨구멍은 머리 위) -->
       <g class="whale__spout">
-        <path class="sp sp--c" d="M78 44c-3-10-3-17 0-25" />
-        <path class="sp sp--l" d="M70 46c-6-8-8-14-8-21" />
-        <path class="sp sp--r" d="M86 46c6-8 9-13 10-20" />
-        <circle class="sp-dot sp-dot--a" cx="78" cy="13" r="3.2"/>
-        <circle class="sp-dot sp-dot--b" cx="60" cy="20" r="2.4"/>
-        <circle class="sp-dot sp-dot--c" cx="97" cy="21" r="2.6"/>
+        <path class="sp sp--c" d="M84 54c-2-10-2-17 0-24"/>
+        <path class="sp sp--l" d="M76 56c-6-8-8-14-8-21"/>
+        <path class="sp sp--r" d="M92 56c6-8 9-13 10-20"/>
+        <circle class="sp-dot sp-dot--a" cx="84" cy="24" r="3.2"/>
+        <circle class="sp-dot sp-dot--b" cx="66" cy="31" r="2.4"/>
+        <circle class="sp-dot sp-dot--c" cx="103" cy="32" r="2.6"/>
       </g>
 
-      <!-- 꼬리 (따로 흔들린다) -->
+      <!-- 꼬리: 뒤쪽(오른쪽 위)으로 물러나므로 작게 -->
       <g class="whale__tail">
-        <path d="M141 107c9-15 22-34 37-41 5 10 1 28-12 40 8 6 12 16 9 22-8-1-23-11-34-21z" fill="url(#whaleTail)"/>
+        <path d="M156 88c9-11 20-21 29-21 4 9-2 20-11 26 6 5 10 12 7 17-7-1-17-11-24-18z" fill="url(#whaleTail)"/>
       </g>
 
-      <!-- 몸통 (뒤뚱거린다) -->
+      <!-- 몸통: 머리가 왼쪽 아래로 나오고 꼬리 쪽이 가늘어지는 3/4 시점 -->
       <g class="whale__body">
-        <path d="M18 103c0-33 27-55 65-55 36 0 64 20 68 48 2 19-11 39-33 46-22 7-58 7-78-3C24 132 18 117 18 103z" fill="url(#whaleBody)"/>
-        <path d="M28 117c11 27 60 32 85 22-4-17-16-27-38-29-22-2-39 1-47 7z" fill="url(#whaleBelly)" opacity=".95"/>
+        <path d="M28 118c-2-38 28-66 68-64 32 2 57 12 70 24 7 6 5 16-4 20-18 9-35 25-59 38-27 14-61 6-71-9-3-5-4-8-4-9z" fill="url(#whaleBody)"/>
+        <path d="M34 126c10 22 50 28 76 14-12-13-30-21-50-23-14-1-23 3-26 9z" fill="url(#whaleBelly)"/>
         <g class="whale__ridges">
-          <path d="M45 124c3 6 9 10 16 12"/>
-          <path d="M62 128c3 6 9 9 16 11"/>
-          <path d="M80 130c3 5 9 8 16 9"/>
+          <path d="M48 134c6 8 14 12 22 13"/>
+          <path d="M62 138c6 7 14 10 22 10"/>
+          <path d="M78 140c6 5 14 7 20 6"/>
         </g>
-        <path class="whale__eye" d="M57 92c4-6 10-6 14 0"/>
-        <path class="whale__mouth" d="M57 113c6 7 15 7 21 0"/>
-        <circle class="whale__blush" cx="38" cy="110" r="7.5"/>
-        <circle class="whale__hole" cx="78" cy="50" r="3"/>
+        <!-- 앞쪽 가슴지느러미 -->
+        <path d="M78 138c8 14 20 20 28 15-4-10-16-18-28-15z" fill="url(#whaleFin)"/>
+        <!-- 3/4 시점이라 눈이 둘 보인다. 뒤쪽 눈은 작고 높다 -->
+        <path class="whale__eye" d="M46 102c4-7 12-7 16 0"/>
+        <path class="whale__eye whale__eye--far" d="M82 92c3-6 10-6 13 0"/>
+        <path class="whale__mouth" d="M58 116c5 6 13 6 18 0"/>
+        <circle class="whale__blush" cx="40" cy="112" r="8"/>
+        <circle class="whale__blush whale__blush--far" cx="90" cy="103" r="6"/>
+        <circle class="whale__hole" cx="84" cy="60" r="3.2"/>
       </g>
     </svg>
   </div>
