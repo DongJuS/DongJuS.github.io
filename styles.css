@@ -267,11 +267,11 @@ hr{border:0}
   position:absolute;z-index:2;pointer-events:none;
   left:clamp(10px,4vw,72px);
   bottom:clamp(14px,5vh,58px);
-  width:clamp(88px,11vw,164px);
+  width:clamp(118px,15vw,228px);
   filter:drop-shadow(0 10px 22px rgba(110,180,250,.22));
   animation:whale-float 3.6s ease-in-out infinite;
 }
-.whale svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-15deg)}
+.whale svg{display:block;width:100%;height:auto;overflow:visible;transform:rotate(-24deg)}
 
 /* 몸통: 좌우로 뒤뚱 */
 .whale__body{
@@ -291,7 +291,7 @@ hr{border:0}
 
 /* 물줄기 */
 /* 몸통 기울기(-15deg)를 상쇄해 물줄기는 위로 솟게 한다 */
-.whale__spout{transform-box:view-box;transform-origin:78px 50px;transform:rotate(15deg)}
+.whale__spout{transform-box:view-box;transform-origin:78px 50px;transform:rotate(24deg)}
 .whale__spout .sp{
   fill:none;stroke:#BBE3FA;stroke-width:4.2;stroke-linecap:round;
   animation:spout 2.4s ease-in-out infinite;
@@ -311,7 +311,7 @@ hr{border:0}
   50%{transform:rotate(3.6deg)}
 }
 @keyframes whale-tail{
-  0%,100%{transform:rotate(-15deg)}
+  0%,100%{transform:rotate(-24deg)}
   50%{transform:rotate(16deg)}
 }
 @keyframes spout{
@@ -592,7 +592,7 @@ hr{border:0}
   .item__label{font-size:14px}
   .shelf__row{height:clamp(196px,27vh,240px)}
   .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-30px)}
-  .whale{left:10px;bottom:28px;width:84px}
+  .whale{left:6px;bottom:24px;width:112px}
   .reveal--section{transform:translateY(60px)}
 
   .strength{grid-template-columns:1fr}
