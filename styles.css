@@ -260,80 +260,45 @@ hr{border:0}
   background:radial-gradient(60% 100% at 50% 0%,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 72%);
 }
 
-/* --- 고래 캐릭터 (전면 재작성) ---
-   푸른 몸통 + 세로 주름이 있는 흰 배 + 하이라이트 있는 눈 하나.
-   물줄기는 숨구멍에서 위로 솟았다가 사라지고,
-   몸통은 뒤뚱, 꼬리는 살랑 — 주기를 모두 다르게 둔다. --- */
+/* --- 고래 캐릭터 (이미지 레이어) ---
+   몸통과 물줄기를 두 장으로 나눠 겹친다. 두 이미지는 캔버스 크기가
+   같아서 inset:0 으로 포개면 원본 위치 그대로 정렬된다.
+   .whale 은 둥실, .whale__rig 은 뒤뚱, 물줄기는 솟았다 사라진다. --- */
 .whale{
   position:absolute;z-index:2;pointer-events:none;
   left:clamp(8px,4vw,66px);
   bottom:clamp(12px,4.5vh,52px);
   width:clamp(126px,16vw,246px);
-  filter:drop-shadow(0 12px 24px rgba(110,170,250,.22));
+  aspect-ratio:500 / 512;
+  filter:drop-shadow(0 14px 26px rgba(90,140,210,.3));
   animation:whale-float 3.6s ease-in-out infinite;
 }
-.whale svg{display:block;width:100%;height:auto;overflow:visible}
-
-/* 몸통·지느러미 — 어두운 배경이라 윤곽선은 몸통보다 진한 남청색 */
-.wl-shape{fill:url(#whaleBody);stroke:#36455E;stroke-width:3.4;stroke-linejoin:round}
-.wl-fin{fill:url(#whaleFinG);stroke:#36455E;stroke-width:3;stroke-linejoin:round}
-.whale__fin--back{opacity:.82}
-
-/* 흰 배와 주름 */
-.whale__belly{fill:url(#whaleBelly);stroke:#36455E;stroke-width:3;stroke-linejoin:round}
-.whale__pleats path{fill:none;stroke:#CBD6E6;stroke-width:1.3;stroke-linecap:round;opacity:.45}
-
-/* 얼굴 */
-.whale__eye{fill:#1B2230}
-.whale__eye-hl{fill:#fff}
-.whale__mouth{fill:none;stroke:#36455E;stroke-width:2.8;stroke-linecap:round}
-.whale__blush{fill:#F2A3B2;opacity:.8}
-.whale__hole{fill:#2A3550}
-
-/* 주변 */
-.whale__shadow{fill:rgba(130,175,230,.16)}
-.whale__bubbles circle{fill:none;stroke:#9FC0DD;stroke-width:2.2;opacity:.55}
-
-/* 움직임 */
-.whale__body{
-  transform-box:fill-box;transform-origin:50% 92%;
+.whale__rig{
+  position:absolute;inset:0;
+  transform-origin:50% 86%;
   animation:whale-waddle 1.9s ease-in-out infinite;
 }
-.whale__tail{
-  transform-box:fill-box;transform-origin:4% 74%;
-  animation:whale-tail 1.15s ease-in-out infinite;
-}
+.whale img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
-/* 물줄기: 바닥(숨구멍)에서 자라 올라갔다가 위로 빠지며 사라진다 */
-.whale__spout .drop{
-  fill:#CBE5F7;stroke:#8FB6D8;stroke-width:2;
-  transform-box:fill-box;transform-origin:50% 100%;
-  opacity:0;
-  animation:spout-drop 2.8s ease-out infinite;
+/* 물줄기: 숨구멍(캔버스 위에서 22% 지점)에서 위로 자라 올라갔다 사라진다 */
+.whale__spout{
+  transform-origin:50% 22%;
+  animation:spout-rise 2.8s ease-out infinite;
 }
-.drop--l{animation-delay:.14s}
-.drop--r{animation-delay:.22s}
-.drop--d1{animation-delay:.34s}
-.drop--d2{animation-delay:.42s}
-.drop--d3{animation-delay:.5s}
 
 @keyframes whale-float{
   0%,100%{transform:translateY(0)}
-  50%{transform:translateY(-7px)}
+  50%{transform:translateY(-8px)}
 }
 @keyframes whale-waddle{
-  0%,100%{transform:rotate(-3deg)}
-  50%{transform:rotate(3deg)}
+  0%,100%{transform:rotate(-2.6deg)}
+  50%{transform:rotate(2.6deg)}
 }
-@keyframes whale-tail{
-  0%,100%{transform:rotate(-12deg)}
-  50%{transform:rotate(13deg)}
-}
-@keyframes spout-drop{
-  0%,8%    {opacity:0;transform:translateY(20px) scale(.25)}
-  32%      {opacity:1;transform:translateY(0) scale(1)}
-  68%      {opacity:.75;transform:translateY(-12px) scale(1.04)}
-  88%,100% {opacity:0;transform:translateY(-28px) scale(.75)}
+@keyframes spout-rise{
+  0%,8%    {opacity:0;transform:translateY(10px) scaleY(.28)}
+  30%      {opacity:1;transform:translateY(0) scaleY(1)}
+  66%      {opacity:.85;transform:translateY(-7px) scaleY(1.04)}
+  88%,100% {opacity:0;transform:translateY(-20px) scaleY(.8)}
 }
 
 .cover__scroll{
