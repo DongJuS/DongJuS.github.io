@@ -73,6 +73,56 @@
     <span class="shelf__shadow" aria-hidden="true"></span>
   </div>
 
+  <div class="whale" aria-hidden="true">
+    <svg viewBox="0 0 210 170" role="presentation">
+      <defs>
+        <linearGradient id="whaleBody" x1="20%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stop-color="#BDDDF6"/>
+          <stop offset="55%" stop-color="#8FC4EC"/>
+          <stop offset="100%" stop-color="#6AA8DC"/>
+        </linearGradient>
+        <linearGradient id="whaleTail" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9ECBF0"/>
+          <stop offset="100%" stop-color="#6FACDE"/>
+        </linearGradient>
+        <linearGradient id="whaleBelly" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#E6F2FB"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 물줄기 -->
+      <g class="whale__spout">
+        <path class="sp sp--c" d="M78 44c-3-10-3-17 0-25" />
+        <path class="sp sp--l" d="M70 46c-6-8-8-14-8-21" />
+        <path class="sp sp--r" d="M86 46c6-8 9-13 10-20" />
+        <circle class="sp-dot sp-dot--a" cx="78" cy="13" r="3.2"/>
+        <circle class="sp-dot sp-dot--b" cx="60" cy="20" r="2.4"/>
+        <circle class="sp-dot sp-dot--c" cx="97" cy="21" r="2.6"/>
+      </g>
+
+      <!-- 꼬리 (따로 흔들린다) -->
+      <g class="whale__tail">
+        <path d="M143 98c14-13 30-28 41-26 2 12-8 26-20 33 12 7 20 21 16 31-11 2-27-12-37-29z" fill="url(#whaleTail)"/>
+      </g>
+
+      <!-- 몸통 (뒤뚱거린다) -->
+      <g class="whale__body">
+        <path d="M18 103c0-33 27-55 65-55 36 0 64 20 68 48 2 19-11 39-33 46-22 7-58 7-78-3C24 132 18 117 18 103z" fill="url(#whaleBody)"/>
+        <path d="M28 117c11 27 60 32 85 22-4-17-16-27-38-29-22-2-39 1-47 7z" fill="url(#whaleBelly)" opacity=".95"/>
+        <g class="whale__ridges">
+          <path d="M45 124c3 6 9 10 16 12"/>
+          <path d="M62 128c3 6 9 9 16 11"/>
+          <path d="M80 130c3 5 9 8 16 9"/>
+        </g>
+        <path class="whale__eye" d="M57 92c4-6 10-6 14 0"/>
+        <path class="whale__mouth" d="M57 113c6 7 15 7 21 0"/>
+        <circle class="whale__blush" cx="38" cy="110" r="7.5"/>
+        <circle class="whale__hole" cx="78" cy="50" r="3"/>
+      </g>
+    </svg>
+  </div>
+
   <a class="cover__scroll" href="#strength"><span>Scroll</span></a>
 </section>
 
