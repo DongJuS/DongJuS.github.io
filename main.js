@@ -9,6 +9,22 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- 0) 수납장: 가로로 넘치면 힌트를 켠다 ---------- */
+  const shelf = document.querySelector('.shelf');
+  const shelfScroll = document.querySelector('.shelf__scroll');
+
+  if (shelf && shelfScroll) {
+    const syncOverflow = () => {
+      const more = shelfScroll.scrollWidth - shelfScroll.clientWidth;
+      // 끝까지 밀었으면 힌트를 끈다
+      const atEnd = shelfScroll.scrollLeft >= more - 2;
+      shelf.classList.toggle('shelf--overflow', more > 2 && !atEnd);
+    };
+    syncOverflow();
+    shelfScroll.addEventListener('scroll', syncOverflow, { passive: true });
+    window.addEventListener('resize', syncOverflow);
+  }
+
   /* ---------- 1) 스크롤 리빌 ---------- */
   const revealTargets = document.querySelectorAll('.reveal');
 

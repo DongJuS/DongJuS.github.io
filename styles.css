@@ -158,6 +158,26 @@ hr{border:0}
   padding:0 10px;
 }
 
+/* 좁은 화면에서는 1단을 유지한 채 가로로 넘긴다.
+   overflow-x 를 켜면 세로도 잘리므로, 꺼내지는 높이만큼
+   padding-top 으로 공간을 만들고 margin 으로 되돌린다. */
+.shelf__scroll{
+  overflow-x:auto;overflow-y:hidden;
+  padding-top:60px;margin-top:-60px;
+  scrollbar-width:none;-ms-overflow-style:none;
+  overscroll-behavior-x:contain;
+}
+.shelf__scroll::-webkit-scrollbar{display:none}
+/* 가로로 넘칠 때 오른쪽 끝을 흐려 더 있다는 걸 알린다.
+   overflow:hidden 을 쓰면 꺼내진 책이 잘리므로 쓰지 않는다. */
+.shelf__case::after{
+  content:"";position:absolute;top:0;right:0;bottom:0;width:38px;
+  pointer-events:none;z-index:2;
+  background:linear-gradient(270deg,rgba(10,16,28,.9) 0%,rgba(10,16,28,0) 100%);
+  opacity:0;transition:opacity .3s var(--ease);
+}
+.shelf--overflow .shelf__case::after{opacity:1}
+
 /* 칸: 칸막이로 구분되는 한 줄 */
 .shelf__row{
   position:relative;
@@ -169,11 +189,11 @@ hr{border:0}
   border-radius:2px 2px 0 0;
   background:linear-gradient(180deg,#A7C4EA 0%,#5A7399 16%,#1D2840 46%,#070C15 100%);
 }
-.shelf__row::before{left:-6px}
-.shelf__row::after{right:-6px}
+.shelf__row::before{left:0}
+.shelf__row::after{right:0}
 .slot{
   position:relative;
-  flex:1 1 0;min-width:0;
+  flex:1 0 auto;min-width:132px;
   height:100%;
   display:flex;align-items:flex-end;justify-content:center;
   padding:0 15px;
@@ -190,7 +210,7 @@ hr{border:0}
 /* 칸에 꽂힌 것 (책등) */
 .item{
   position:relative;
-  width:100%;max-width:134px;height:var(--h,190px);
+  width:100%;min-width:104px;max-width:152px;height:var(--h,190px);
   border-radius:4px 4px 2px 2px;
   display:flex;align-items:center;justify-content:center;
   background:
@@ -208,12 +228,11 @@ hr{border:0}
 .item::after{bottom:22px}
 
 .item__label{
-  writing-mode:vertical-rl;text-orientation:upright;
-  font-size:clamp(14px,1.45vw,19px);font-weight:700;letter-spacing:.08em;
-  line-height:1.25;
+  font-size:clamp(13px,1.2vw,17px);font-weight:700;letter-spacing:-.01em;
+  line-height:1.35;text-align:center;
   color:#fff;
   text-shadow:0 1px 3px rgba(0,0,0,.55);
-  white-space:nowrap;
+  word-break:keep-all;
 }
 
 /* 꺼내지려는 상태 */
@@ -502,10 +521,11 @@ hr{border:0}
 @media (max-width:720px){
   .wrap{width:calc(100% - 48px)}
   .sec{padding:76px 0}
-  .cover{padding:80px 16px 96px;gap:36px}
+  .cover{padding:80px 16px 96px;gap:52px}
   .shelf__case{padding:0 6px}
-  .slot{padding:0 7px}
-  .item__label{font-size:14px;letter-spacing:.06em}
+  .slot{padding:0 8px;min-width:118px}
+  .item{min-width:96px}
+  .item__label{font-size:14px}
   .shelf__row{height:clamp(196px,27vh,240px)}
   .slot:hover .item,.slot:active .item,.slot:focus-within .item{transform:translateY(-30px)}
   .reveal--section{transform:translateY(60px)}
