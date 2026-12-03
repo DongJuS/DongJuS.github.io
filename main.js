@@ -61,15 +61,6 @@
     document.body.appendChild(bar);
   }
 
-  if (blender && replay) {
-    replay.addEventListener('click', () => {
-      blender.classList.add('is-reset');
-      // 리플로를 강제해 animation:none 이 실제로 반영되게 한다
-      void blender.offsetWidth;
-      blender.classList.remove('is-reset');
-    });
-  }
-
   /* ---------- 0b) 표지 영상 ----------
      파일이 없거나 코덱이 안 맞으면 영상 레이어를 숨겨 배경만 남긴다.
      모션을 줄이는 설정이면 재생하지 않고 포스터만 보여준다. */
@@ -80,25 +71,40 @@
     const reveal = () => cover.classList.add('is-playing');
 
     if (reduceMotion) {
+      // 재생하지 않고 첫 프레임만 정지 화면으로 보여준다.
+      // 포스터 파일이 없어도 되도록 영상 자체의 프레임을 쓴다.
       coverVideo.removeAttribute('autoplay');
+      coverVideo.preload = 'auto';
       coverVideo.pause();
-      // 포스터가 있으면 그것만 보여준다
-      if (coverVideo.getAttribute('poster')) reveal();
+      const showFrame = () => {
+        try { coverVideo.currentTime = 0; } catch (e) { /* 아직 탐색 불가 */ }
+        reveal();
+      };
+      if (coverVideo.readyState >= 2) showFrame();
+      else coverVideo.addEventListener('loadeddata', showFrame, { once: true });
     } else {
+      // autoplay 는 스크립트보다 먼저 시작될 수 있어 playing 이벤트를 놓친다.
+      // 이미 재생 중이면 바로 드러낸다.
+      if (!coverVideo.paused && coverVideo.readyState >= 2) reveal();
       coverVideo.addEventListener('playing', reveal, { once: true });
+      coverVideo.addEventListener('loadeddata', () => { if (!coverVideo.paused) reveal(); }, { once: true });
       // 자동재생이 막히는 브라우저가 있어 한 번 더 시도한다
       const tryPlay = coverVideo.play();
       if (tryPlay && typeof tryPlay.catch === 'function') {
         tryPlay.catch(() => {
-          // 막혔으면 포스터라도 띄운다
-          if (coverVideo.getAttribute('poster')) reveal();
+          // 막혔으면 첫 프레임이라도 정지 화면으로 띄운다
+          reveal();
         });
       }
     }
 
-    coverVideo.addEventListener('error', () => cover.classList.remove('is-playing'), true);
-    // 소스를 하나도 못 읽은 경우
-    coverVideo.addEventListener('stalled', () => {}, { once: true });
+    // 주의: capture 로 받으면 <source> 하나가 실패한 것까지 잡혀
+    // 정상 재생 중에도 숨겨버린다. 영상 자체가 못 읽힌 경우만 처리한다.
+    coverVideo.addEventListener('error', () => {
+      if (coverVideo.error || coverVideo.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+        cover.classList.remove('is-playing');
+      }
+    });
   }
 
   /* ---------- 0) 수납장: 가로로 넘치면 힌트를 켠다 ---------- */

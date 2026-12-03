@@ -135,9 +135,12 @@ https://dongjus.github.io/?opt=1
 
 | 파일 | 필수 | 설명 |
 |---|---|---|
-| `assets/blend.mp4` | ✅ | H.264 / AAC 없음(무음). 모든 브라우저 대응 |
-| `assets/blend.webm` | 선택 | VP9. mp4 보다 작아서 있으면 먼저 쓰입니다 |
-| `assets/blend-poster.jpg` | 권장 | 첫 프레임. 로딩 중·자동재생 차단 시 대신 보입니다 |
+| `assets/blend.mp4` | ✅ | 현재 적용됨 (720×1280, 8.9초, 2.4MB) |
+| `assets/blend.webm` | 선택 | VP9. 넣으려면 index.html 에 `<source>` 를 추가하세요 |
+| `assets/blend-poster.jpg` | 선택 | 넣으면 `<video>` 에 `poster` 속성을 추가하세요 |
+
+포스터가 없어도 자동재생이 막히거나 모션 최소화 설정이면
+**영상의 첫 프레임을 정지 화면으로** 보여주므로 비어 보이지 않습니다.
 
 ### 권장 사양
 
