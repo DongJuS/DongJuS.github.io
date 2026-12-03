@@ -61,12 +61,6 @@
     document.body.appendChild(bar);
   }
 
-  /* ---------- 0b) 믹서기: 다시 갈기 ----------
-     CSS 애니메이션은 한 번 끝나면 멈춘다. 다시 재생하려면 애니메이션을
-     한 프레임 꺼서 초기화한 뒤 되살려야 한다. */
-  const blender = document.querySelector('.blender');
-  const replay = document.querySelector('.blend-replay');
-
   if (blender && replay) {
     replay.addEventListener('click', () => {
       blender.classList.add('is-reset');
@@ -74,6 +68,37 @@
       void blender.offsetWidth;
       blender.classList.remove('is-reset');
     });
+  }
+
+  /* ---------- 0b) 표지 영상 ----------
+     파일이 없거나 코덱이 안 맞으면 영상 레이어를 숨겨 배경만 남긴다.
+     모션을 줄이는 설정이면 재생하지 않고 포스터만 보여준다. */
+  const coverVideo = document.querySelector('.cover__video');
+
+  if (coverVideo) {
+    const cover = coverVideo.closest('.cover');
+    const reveal = () => cover.classList.add('is-playing');
+
+    if (reduceMotion) {
+      coverVideo.removeAttribute('autoplay');
+      coverVideo.pause();
+      // 포스터가 있으면 그것만 보여준다
+      if (coverVideo.getAttribute('poster')) reveal();
+    } else {
+      coverVideo.addEventListener('playing', reveal, { once: true });
+      // 자동재생이 막히는 브라우저가 있어 한 번 더 시도한다
+      const tryPlay = coverVideo.play();
+      if (tryPlay && typeof tryPlay.catch === 'function') {
+        tryPlay.catch(() => {
+          // 막혔으면 포스터라도 띄운다
+          if (coverVideo.getAttribute('poster')) reveal();
+        });
+      }
+    }
+
+    coverVideo.addEventListener('error', () => cover.classList.remove('is-playing'), true);
+    // 소스를 하나도 못 읽은 경우
+    coverVideo.addEventListener('stalled', () => {}, { once: true });
   }
 
   /* ---------- 0) 수납장: 가로로 넘치면 힌트를 켠다 ---------- */

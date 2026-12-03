@@ -16,9 +16,18 @@
 <body>
 <a class="skip" href="#strength">본문으로 건너뛰기</a>
 
-<!-- ============ 01. COVER (믹서기: 과일이 갈려 하나로 섞인다) ============ -->
-<section class="cover cover--blend" id="top">
-  <div class="cover__room" aria-hidden="true"></div>
+<!-- ============ 01. COVER (영상 배경) ============
+     assets/blend.mp4 (+ 선택: blend.webm, blend-poster.jpg) 를 넣으면 재생됩니다.
+     파일이 없으면 영상 레이어가 자동으로 숨겨지고 배경만 남습니다. -->
+<section class="cover cover--video" id="top">
+  <div class="cover__media" aria-hidden="true">
+    <video class="cover__video" autoplay muted loop playsinline preload="metadata"
+           poster="assets/blend-poster.jpg">
+      <source src="assets/blend.webm" type="video/webm">
+      <source src="assets/blend.mp4"  type="video/mp4">
+    </video>
+    <div class="cover__scrim"></div>
+  </div>
 
   <div class="cover__intro">
     <p class="cover__greet">안녕하세요<br>프론트엔드 개발자 <strong>홍길동</strong>입니다.</p>
@@ -26,106 +35,7 @@
     <a class="cover__cta" href="#contact">이력서 보기</a>
   </div>
 
-  <div class="blender">
-    <svg class="blender__svg" viewBox="0 0 420 620" role="img" aria-label="과일이 갈려 스무디가 되는 믹서기">
-      <defs>
-        <linearGradient id="glassG" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="rgba(255,255,255,.26)"/>
-          <stop offset="28%" stop-color="rgba(255,255,255,.07)"/>
-          <stop offset="72%" stop-color="rgba(255,255,255,.05)"/>
-          <stop offset="100%" stop-color="rgba(255,255,255,.22)"/>
-        </linearGradient>
-        <linearGradient id="metalG" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stop-color="#5C6B82"/><stop offset="22%" stop-color="#C3D0E2"/>
-          <stop offset="52%" stop-color="#8795AC"/><stop offset="78%" stop-color="#C3D0E2"/>
-          <stop offset="100%" stop-color="#55637A"/>
-        </linearGradient>
-        <linearGradient id="juiceG" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#FF9F7E"/><stop offset="48%" stop-color="#F2708C"/>
-          <stop offset="100%" stop-color="#C2528E"/>
-        </linearGradient>
-        <clipPath id="jarInside"><path d="M112 150h196l-14 268a16 16 0 0 1-16 15H142a16 16 0 0 1-16-15z"/></clipPath>
-      </defs>
-
-      <!-- 유리병 -->
-      <g class="bl-jar">
-        <path class="jar-body" d="M108 146h204l-15 276a22 22 0 0 1-22 20H145a22 22 0 0 1-22-20z"/>
-        <path class="jar-handle" d="M312 192c34 6 40 36 38 62-2 26-14 48-40 56" />
-
-        <g clip-path="url(#jarInside)">
-          <!-- 완성된 스무디 -->
-          <g class="juice">
-            <rect class="juice__fill" x="100" y="150" width="220" height="290"/>
-            <ellipse class="juice__swirl" cx="210" cy="206" rx="92" ry="16"/>
-          </g>
-          <!-- 과일: 통째로 날 쪽으로 빨려들며 갈린다 -->
-          <g class="fruits">
-        <g class="fruit" style="--i:0;--sc:1.45" transform="translate(170 236)">
-          <g class="fruit__body"><title>아키텍처 설계</title><path d="M0-18c13 0 22 10 22 20 0 13-12 24-22 32C-10 26-22 15-22 2c0-10 9-20 22-20z" fill="#E8405A"/><path d="M-9-18c3-5 15-5 18 0-3 4-15 4-18 0z" fill="#6FBF4A"/><circle cx="-9" cy="-2" r="1.6" fill="#FF8A9B"/><circle cx="0" cy="-6" r="1.6" fill="#FF8A9B"/><circle cx="9" cy="-2" r="1.6" fill="#FF8A9B"/><circle cx="-5" cy="8" r="1.6" fill="#FF8A9B"/><circle cx="5" cy="8" r="1.6" fill="#FF8A9B"/><circle cx="0" cy="18" r="1.6" fill="#FF8A9B"/><circle cx="-12" cy="6" r="1.6" fill="#FF8A9B"/><circle cx="12" cy="6" r="1.6" fill="#FF8A9B"/></g>
-        </g>
-        <g class="fruit" style="--i:1;--sc:1.35" transform="translate(248 214)">
-          <g class="fruit__body"><title>메모리 효율화</title><circle r="21" fill="#7A5A2E"/><circle r="18" fill="#8DC63F"/><circle r="6" fill="#DDEBAE"/><ellipse cx="10.5" cy="0.0" rx="1.5" ry="2.6" transform="rotate(0)" fill="#2F2A20"/><ellipse cx="8.5" cy="6.2" rx="1.5" ry="2.6" transform="rotate(36)" fill="#2F2A20"/><ellipse cx="3.2" cy="10.0" rx="1.5" ry="2.6" transform="rotate(72)" fill="#2F2A20"/><ellipse cx="-3.2" cy="10.0" rx="1.5" ry="2.6" transform="rotate(108)" fill="#2F2A20"/><ellipse cx="-8.5" cy="6.2" rx="1.5" ry="2.6" transform="rotate(144)" fill="#2F2A20"/><ellipse cx="-10.5" cy="0.0" rx="1.5" ry="2.6" transform="rotate(180)" fill="#2F2A20"/><ellipse cx="-8.5" cy="-6.2" rx="1.5" ry="2.6" transform="rotate(216)" fill="#2F2A20"/><ellipse cx="-3.2" cy="-10.0" rx="1.5" ry="2.6" transform="rotate(252)" fill="#2F2A20"/><ellipse cx="3.2" cy="-10.0" rx="1.5" ry="2.6" transform="rotate(288)" fill="#2F2A20"/><ellipse cx="8.5" cy="-6.2" rx="1.5" ry="2.6" transform="rotate(324)" fill="#2F2A20"/></g>
-        </g>
-        <g class="fruit" style="--i:2;--sc:1.5" transform="translate(196 304)">
-          <g class="fruit__body"><title>레거시 리팩토링</title><circle r="22" fill="#F79A28"/><circle r="17" fill="#FFD08A"/><path d="M0 0L16.0 0.0" stroke="#F79A28" stroke-width="2"/><path d="M0 0L11.3 11.3" stroke="#F79A28" stroke-width="2"/><path d="M0 0L0.0 16.0" stroke="#F79A28" stroke-width="2"/><path d="M0 0L-11.3 11.3" stroke="#F79A28" stroke-width="2"/><path d="M0 0L-16.0 0.0" stroke="#F79A28" stroke-width="2"/><path d="M0 0L-11.3 -11.3" stroke="#F79A28" stroke-width="2"/><path d="M0 0L-0.0 -16.0" stroke="#F79A28" stroke-width="2"/><path d="M0 0L11.3 -11.3" stroke="#F79A28" stroke-width="2"/></g>
-        </g>
-        <g class="fruit" style="--i:3;--sc:1.35" transform="translate(270 292)">
-          <g class="fruit__body"><title>테스트 자동화</title><circle r="15" fill="#4A69C8"/><circle cx="-4" cy="-5" r="5" fill="#8FA7E8" opacity=".55"/><path d="M-5-10l5 4 5-4-5-3z" fill="#2B3C7A"/></g>
-        </g>
-        <g class="fruit" style="--i:4;--sc:1.3" transform="translate(148 306)">
-          <g class="fruit__body"><title>AI 자동화</title><circle cx="-7" cy="-8" r="7" fill="#8E5BD0"/><circle cx="7" cy="-8" r="7" fill="#8E5BD0"/><circle cx="0" cy="-1" r="7" fill="#8E5BD0"/><circle cx="-8" cy="5" r="7" fill="#8E5BD0"/><circle cx="8" cy="5" r="7" fill="#8E5BD0"/><circle cx="0" cy="12" r="7" fill="#8E5BD0"/><circle cx="-5" cy="-10" r="2.4" fill="#C4A2EC" opacity=".7"/></g>
-        </g>
-        <g class="fruit" style="--i:5;--sc:1.4" transform="translate(234 372)">
-          <g class="fruit__body"><title>장애 대응</title><circle r="20" fill="#F2766B"/><path d="M0-20a20 20 0 0 0 0 40z" fill="#FFC2AE" opacity=".5"/><path d="M0-20c0 12 0 28 0 40" stroke="#D9574C" stroke-width="1.6" fill="none" opacity=".6"/></g>
-        </g>
-        <g class="fruit" style="--i:6;--sc:1.3" transform="translate(160 376)">
-          <g class="fruit__body"><title>의사소통 능력</title><circle r="18" fill="#3FB98C"/><circle r="14" fill="#A9E6C9"/><path d="M0 0L13.0 0.0" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L6.5 11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-6.5 11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-13.0 0.0" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-6.5 -11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L6.5 -11.3" stroke="#3FB98C" stroke-width="1.8"/></g>
-        </g>
-        <g class="fruit" style="--i:7;--sc:0.95" transform="translate(212 254)">
-          <g class="fruit__body"><circle r="15" fill="#4A69C8"/><circle cx="-4" cy="-5" r="5" fill="#8FA7E8" opacity=".55"/><path d="M-5-10l5 4 5-4-5-3z" fill="#2B3C7A"/></g>
-        </g>
-        <g class="fruit" style="--i:8;--sc:1.0" transform="translate(286 356)">
-          <g class="fruit__body"><path d="M0-18c13 0 22 10 22 20 0 13-12 24-22 32C-10 26-22 15-22 2c0-10 9-20 22-20z" fill="#E8405A"/><path d="M-9-18c3-5 15-5 18 0-3 4-15 4-18 0z" fill="#6FBF4A"/><circle cx="-9" cy="-2" r="1.6" fill="#FF8A9B"/><circle cx="0" cy="-6" r="1.6" fill="#FF8A9B"/><circle cx="9" cy="-2" r="1.6" fill="#FF8A9B"/><circle cx="-5" cy="8" r="1.6" fill="#FF8A9B"/><circle cx="5" cy="8" r="1.6" fill="#FF8A9B"/><circle cx="0" cy="18" r="1.6" fill="#FF8A9B"/><circle cx="-12" cy="6" r="1.6" fill="#FF8A9B"/><circle cx="12" cy="6" r="1.6" fill="#FF8A9B"/></g>
-        </g>
-        <g class="fruit" style="--i:9;--sc:0.85" transform="translate(136 250)">
-          <g class="fruit__body"><circle r="15" fill="#3C57AC"/><circle cx="-4" cy="-5" r="5" fill="#8FA7E8" opacity=".55"/><path d="M-5-10l5 4 5-4-5-3z" fill="#2B3C7A"/></g>
-        </g>
-        <g class="fruit" style="--i:10;--sc:0.85" transform="translate(284 226)">
-          <g class="fruit__body"><circle r="18" fill="#3FB98C"/><circle r="14" fill="#A9E6C9"/><path d="M0 0L13.0 0.0" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L6.5 11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-6.5 11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-13.0 0.0" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L-6.5 -11.3" stroke="#3FB98C" stroke-width="1.8"/><path d="M0 0L6.5 -11.3" stroke="#3FB98C" stroke-width="1.8"/></g>
-        </g>
-        <g class="fruit" style="--i:11;--sc:0.95" transform="translate(204 412)">
-          <g class="fruit__body"><circle cx="-7" cy="-8" r="7" fill="#8E5BD0"/><circle cx="7" cy="-8" r="7" fill="#8E5BD0"/><circle cx="0" cy="-1" r="7" fill="#8E5BD0"/><circle cx="-8" cy="5" r="7" fill="#8E5BD0"/><circle cx="8" cy="5" r="7" fill="#8E5BD0"/><circle cx="0" cy="12" r="7" fill="#8E5BD0"/><circle cx="-5" cy="-10" r="2.4" fill="#C4A2EC" opacity=".7"/></g>
-        </g>
-        <g class="fruit" style="--i:12;--sc:0.9" transform="translate(178 184)">
-          <g class="fruit__body"><circle r="22" fill="#F2861C"/><circle r="17" fill="#FFD08A"/><path d="M0 0L16.0 0.0" stroke="#F2861C" stroke-width="2"/><path d="M0 0L11.3 11.3" stroke="#F2861C" stroke-width="2"/><path d="M0 0L0.0 16.0" stroke="#F2861C" stroke-width="2"/><path d="M0 0L-11.3 11.3" stroke="#F2861C" stroke-width="2"/><path d="M0 0L-16.0 0.0" stroke="#F2861C" stroke-width="2"/><path d="M0 0L-11.3 -11.3" stroke="#F2861C" stroke-width="2"/><path d="M0 0L-0.0 -16.0" stroke="#F2861C" stroke-width="2"/><path d="M0 0L11.3 -11.3" stroke="#F2861C" stroke-width="2"/></g>
-        </g>
-          </g>
-        </g>
-
-        <path class="jar-shine" d="M138 168l-8 250M292 168l6 250"/>
-        <!-- 날 -->
-        <g class="blades">
-          <path d="M210 436l-46-16 46-10 46 10z"/>
-          <path d="M210 436l-16-46 10 46-10 46z"/>
-          <circle cx="210" cy="436" r="7"/>
-        </g>
-      </g>
-
-      <!-- 뚜껑 -->
-      <g class="bl-lid">
-        <rect x="100" y="126" width="220" height="24" rx="10"/>
-        <rect x="178" y="110" width="64" height="20" rx="9"/>
-      </g>
-
-      <!-- 받침 -->
-      <g class="bl-base">
-        <path d="M150 462h120l34 104H116z"/>
-        <rect x="104" y="562" width="212" height="16" rx="8"/>
-      </g>
-    </svg>
-
-    <button class="blend-replay" type="button">다시 갈기</button>
-  </div>
+  <a class="cover__scroll" href="#strength"><span>Scroll</span></a>
 </section>
 
 <!-- ============ NAV (scrollspy) ============ -->
