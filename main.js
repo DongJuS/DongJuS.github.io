@@ -9,6 +9,58 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- 0) 옵션 전환 ----------
+     디자인 안을 코드에 함께 두고 data-* 로 갈아끼운다.
+     고른 값은 localStorage 에 남아 새로고침해도 유지된다.
+     전환 패널은 주소에 ?opt=1 을 붙였을 때만 뜬다. */
+  const OPTIONS = {
+    pop:   { label: '책 호버', choices: [['forward','정면으로'], ['up','위로']] },
+    whale: { label: '고래',    choices: [['all','둘 다'], ['cover','표지만'], ['off','끄기']] },
+  };
+
+  const readOpt = (key) => {
+    try { return localStorage.getItem('opt:' + key); } catch (e) { return null; }
+  };
+  const applyOpt = (key, value) => {
+    document.documentElement.dataset[key] = value;
+    try { localStorage.setItem('opt:' + key, value); } catch (e) { /* 사생활 보호 모드 등 */ }
+  };
+
+  // 저장된 선택을 먼저 반영한다 (없으면 html 에 박힌 기본값을 그대로 둔다)
+  Object.keys(OPTIONS).forEach((key) => {
+    const saved = readOpt(key);
+    const valid = OPTIONS[key].choices.some(([v]) => v === saved);
+    if (valid) document.documentElement.dataset[key] = saved;
+  });
+
+  if (new URLSearchParams(location.search).has('opt')) {
+    const bar = document.createElement('div');
+    bar.className = 'optbar';
+    bar.innerHTML = '<h4>옵션</h4>';
+
+    Object.entries(OPTIONS).forEach(([key, { label, choices }]) => {
+      const row = document.createElement('div');
+      row.className = 'optbar__row';
+      row.innerHTML = `<span>${label}</span>`;
+
+      choices.forEach(([value, text]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = text;
+        const sync = () => btn.setAttribute('aria-pressed', String(document.documentElement.dataset[key] === value));
+        btn.addEventListener('click', () => {
+          applyOpt(key, value);
+          bar.querySelectorAll('button').forEach((b) => b.dispatchEvent(new Event('sync')));
+        });
+        btn.addEventListener('sync', sync);
+        sync();
+        row.appendChild(btn);
+      });
+      bar.appendChild(row);
+    });
+    document.body.appendChild(bar);
+  }
+
   /* ---------- 0) 수납장: 가로로 넘치면 힌트를 켠다 ---------- */
   const shelf = document.querySelector('.shelf');
   const shelfScroll = document.querySelector('.shelf__scroll');

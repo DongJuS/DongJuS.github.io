@@ -72,3 +72,57 @@ git push origin main
 프로젝트 이미지는 `assets/`에 넣고 `<span class="pj__ph">` 자리를 `<img>`로 교체하면 됩니다.
 
 > `index.html`에는 Jekyll front matter가 없어 정적 파일로 그대로 복사됩니다. front matter를 추가하면 Jekyll이 처리하려 하니 주의하세요.
+
+---
+
+## [디자인 안 되돌리기]
+
+디자인 선택지를 두 갈래로 나눠 관리합니다.
+
+### 1. 통째로 다른 디자인 → git 태그
+
+마크업이 완전히 달라 코드에 공존할 수 없는 것들입니다. 태그로 박아뒀습니다.
+
+| 태그 | 내용 |
+|---|---|
+| `cover/graph` | 표지: 연결 그래프 노드 |
+| `cover/space` | 표지: 우주 공간 + 입체 행성 노드 |
+| `cover/shelf` | 표지: 가로 1단 수납장 (최초) |
+| `whale/svg` | 고래: 손으로 그린 SVG |
+| `whale/image` | 고래: 실제 일러스트 이미지 |
+| `hover/up` | 책 호버: 위로 솟기 |
+| `hover/forward` | 책 호버: 정면으로 나오기 |
+
+```bash
+git show cover/space:index.html | less      # 내용만 들여다보기
+git checkout cover/space -- index.html styles.css   # 그 버전 파일로 되돌리기
+git checkout main -- index.html styles.css          # 되돌린 걸 취소
+git switch -c try/space cover/space         # 그 지점에서 새 가지 만들어 실험
+```
+
+되돌린 뒤 마음에 들면 그대로 커밋하고, 아니면 위 세 번째 줄로 취소하면 됩니다.
+
+### 2. 같은 구조의 설정값 → 런타임 토글
+
+CSS 몇 줄 차이라 코드에 함께 둡니다. `<html>` 의 `data-*` 로 갈아끼웁니다.
+
+| 속성 | 값 | 뜻 |
+|---|---|---|
+| `data-pop` | `forward` / `up` | 책이 정면으로 나옴 / 위로 솟음 |
+| `data-whale` | `all` / `cover` / `off` | 고래 둘 다 / 표지만 / 끄기 |
+
+주소 끝에 **`?opt=1`** 을 붙이면 좌상단에 전환 패널이 뜹니다.
+누른 값은 `localStorage` 에 남아 새로고침해도 유지되고, `?opt=1` 을 뺀
+일반 접속에서는 패널이 렌더되지 않습니다.
+
+```
+https://dongjus.github.io/?opt=1
+```
+
+기본값을 바꾸려면 `index.html` 의 `<html lang="ko" data-pop="..." data-whale="...">`
+를 고치면 됩니다. 기본값을 HTML 에 박아둔 건 첫 렌더에서 깜빡이지 않게 하기 위함입니다.
+
+### 안을 새로 추가할 때
+
+`main.js` 의 `OPTIONS` 에 항목을 더하고, `styles.css` 에
+`[data-키="값"] { ... }` 규칙을 쓰면 패널에 자동으로 버튼이 생깁니다.
