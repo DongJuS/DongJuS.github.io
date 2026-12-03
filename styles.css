@@ -103,28 +103,26 @@ hr{border:0}
 .pin--ring{background:transparent;border:1.5px solid var(--muted);box-shadow:none;width:8px;height:8px}
 
 /* =========================================================
-   01. COVER — 가로 1단 수납장 (전면 책장)
-   칸막이로 나뉜 한 줄짜리 수납장. 칸에 커서를 올리면
-   안에 꽂힌 것이 위로 올라와 꺼내지려는 상태가 된다.
+   01. COVER — 믹서기 (과일이 갈려 하나로 섞인다)
+   전체 13초짜리 한 번 재생. 슬로우 모션 느낌을 위해 길이를 길게 잡고
+   가속 구간에만 빠른 이징을 쓴다.
    ========================================================= */
 .cover{
   position:relative;
   min-height:100svh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(40px,6vh,76px);
-  padding:96px 24px 110px;
+  gap:clamp(20px,3vh,40px);
+  padding:72px 24px 84px;
   overflow:hidden;
   background:linear-gradient(180deg,#0D1422 0%,#121A2B 58%,#0A101B 100%);
 }
-/* 벽·바닥 분위기 */
 .cover__room{
   position:absolute;inset:0;pointer-events:none;
   background:
-    radial-gradient(90% 60% at 50% 18%,rgba(120,165,230,.14) 0%,rgba(120,165,230,0) 62%),
-    radial-gradient(120% 50% at 50% 100%,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 60%);
+    radial-gradient(70% 46% at 50% 62%,rgba(242,112,140,.16) 0%,rgba(242,112,140,0) 64%),
+    radial-gradient(90% 60% at 50% 14%,rgba(120,165,230,.12) 0%,rgba(120,165,230,0) 62%);
 }
 
-/* --- 인사 --- */
 .cover__intro{position:relative;text-align:center;max-width:46rem}
 .cover__greet{
   font-size:clamp(23px,3.4vw,38px);font-weight:700;line-height:1.5;letter-spacing:-.025em;
@@ -133,146 +131,133 @@ hr{border:0}
 .cover__greet strong{color:var(--accent-2);font-weight:800}
 .cover__sub{margin-top:14px;color:var(--muted);font-size:clamp(13px,1.3vw,15px)}
 .cover__cta{
-  display:inline-flex;align-items:center;margin-top:26px;
+  display:inline-flex;align-items:center;margin-top:24px;
   padding:12px 26px;border-radius:999px;
   background:rgba(96,165,250,.12);border:1px solid rgba(144,190,255,.42);
   color:#DCEBFF;font-size:13px;font-weight:700;transition:.25s var(--ease);
 }
 .cover__cta:hover{background:var(--accent-2);border-color:var(--accent-2);color:#06101F}
 
-/* --- 수납장 --- */
-.shelf{position:relative;width:min(100% - 8px,1240px)}
-
-/* 본체: 뒤판 + 좌우 측판 */
-.shelf__case{
-  position:relative;
-  border:1px solid rgba(160,195,250,.16);
-  border-bottom:0;
-  border-radius:10px 10px 0 0;
-  background:
-    linear-gradient(180deg,rgba(6,10,18,.75) 0%,rgba(10,16,28,.5) 42%,rgba(6,10,18,.8) 100%),
-    linear-gradient(180deg,#141C2E 0%,#0E1524 100%);
-  box-shadow:
-    inset 0 18px 30px -16px rgba(0,0,0,.85),
-    inset 0 -24px 34px -18px rgba(0,0,0,.9);
-  padding:0 10px;
+/* --- 믹서기 --- */
+.blender{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.blender__svg{
+  display:block;height:clamp(290px,48vh,440px);width:auto;overflow:visible;
+  filter:drop-shadow(0 26px 40px rgba(0,0,0,.45));
 }
 
-/* 좁은 화면에서는 1단을 유지한 채 가로로 넘긴다.
-   overflow-x 를 켜면 세로도 잘리므로, 꺼내지는 높이만큼
-   padding-top 으로 공간을 만들고 margin 으로 되돌린다. */
-.shelf__scroll{
-  overflow-x:auto;overflow-y:hidden;
-  padding-top:60px;margin-top:-60px;
-  scrollbar-width:none;-ms-overflow-style:none;
-  overscroll-behavior-x:contain;
-}
-.shelf__scroll::-webkit-scrollbar{display:none}
-/* 가로로 넘칠 때 오른쪽 끝을 흐려 더 있다는 걸 알린다.
-   overflow:hidden 을 쓰면 꺼내진 책이 잘리므로 쓰지 않는다. */
-.shelf__case::after{
-  content:"";position:absolute;top:0;right:0;bottom:0;width:38px;
-  pointer-events:none;z-index:2;
-  background:linear-gradient(270deg,rgba(10,16,28,.9) 0%,rgba(10,16,28,0) 100%);
-  opacity:0;transition:opacity .3s var(--ease);
-}
-.shelf--overflow .shelf__case::after{opacity:1}
+/* 하드웨어 */
+.jar-body{fill:url(#glassG);stroke:rgba(190,215,250,.5);stroke-width:2.5;stroke-linejoin:round}
+.jar-handle{fill:none;stroke:rgba(190,215,250,.45);stroke-width:9;stroke-linecap:round}
+.jar-shine{stroke:rgba(255,255,255,.3);stroke-width:3;stroke-linecap:round;fill:none}
+.bl-lid rect{fill:url(#metalG);stroke:rgba(20,28,42,.5);stroke-width:1.5}
+.bl-base path,.bl-base rect{fill:url(#metalG);stroke:rgba(20,28,42,.5);stroke-width:1.5}
+.blades path,.blades circle{fill:#AEBDD2;stroke:#48566C;stroke-width:1.5}
 
-/* 칸: 칸막이로 구분되는 한 줄 */
-.shelf__row{
-  position:relative;
-  display:flex;align-items:flex-end;
-  height:clamp(212px,30vh,278px);
+/* 날: 돌기 시작해서 점점 빨라진다 */
+.blades{
+  transform-box:view-box;transform-origin:210px 436px;
+  animation:bl-blades 13s cubic-bezier(.3,0,.5,1) forwards;
 }
-.shelf__row::before,.shelf__row::after{
-  content:"";position:absolute;top:0;bottom:-1px;width:4px;z-index:1;
-  border-radius:2px 2px 0 0;
-  background:linear-gradient(180deg,#A7C4EA 0%,#5A7399 16%,#1D2840 46%,#070C15 100%);
-}
-.shelf__row::before{left:0}
-.shelf__row::after{right:0}
-.slot{
-  position:relative;
-  flex:1 0 auto;min-width:132px;
-  height:100%;
-  display:flex;align-items:flex-end;justify-content:center;
-  padding:0 15px;
-}
-/* 칸마다 소실점을 따로 둬서, 각 책이 제자리에서 정면으로 나온다 */
-[data-pop="forward"] .slot{perspective:820px;perspective-origin:50% 62%}
-/* 앞으로 나온 책이 옆 칸을 덮도록 */
-.slot:hover,.slot:active,.slot:focus-within{z-index:3}
-/* 서랍 정리용 칸막이 — 윗면은 밝고 옆면은 어둡게 해서 두께가 보이도록 */
-.slot + .slot::before{
-  content:"";position:absolute;left:-2px;top:0;bottom:-1px;width:4px;
-  border-radius:2px 2px 0 0;
-  background:
-    linear-gradient(90deg,rgba(255,255,255,.30) 0 1px,rgba(0,0,0,0) 1px calc(100% - 1px),rgba(0,0,0,.55) calc(100% - 1px) 100%),
-    linear-gradient(180deg,#A7C4EA 0%,#5A7399 16%,#1D2840 46%,#070C15 100%);
+/* 병은 갈리는 동안 미세하게 떨린다 */
+.bl-jar{
+  transform-box:view-box;transform-origin:210px 440px;
+  animation:bl-shake 13s linear forwards;
 }
 
-/* 칸에 꽂힌 것 (책등) */
-.item{
-  position:relative;
-  width:100%;min-width:104px;max-width:152px;height:var(--h,190px);
-  border-radius:4px 4px 2px 2px;
-  display:flex;align-items:center;justify-content:center;
-  background:
-    linear-gradient(100deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 34%,rgba(0,0,0,.10) 72%,rgba(0,0,0,.28) 100%),
-    linear-gradient(180deg,var(--c) 0%,var(--c2) 100%);
-  box-shadow:0 10px 18px -8px rgba(0,0,0,.7);
-  transform-origin:50% 100%;
-  transition:transform .4s var(--ease),box-shadow .4s var(--ease);
+/* 과일 뭉치: 날 쪽으로 빨려들며 돌다가 사라진다 */
+.fruits{
+  transform-box:view-box;transform-origin:210px 436px;
+  animation:bl-grind 13s cubic-bezier(.45,0,.55,1) forwards;
 }
-/* 책등 장식 밴드 */
-.item::before,.item::after{
-  content:"";position:absolute;left:12%;right:12%;height:1px;
-  background:rgba(255,255,255,.34);
-}
-.item::before{top:20px}
-.item::after{bottom:22px}
-
-.item__label{
-  font-size:clamp(13px,1.2vw,17px);font-weight:700;letter-spacing:-.01em;
-  line-height:1.35;text-align:center;
-  color:#fff;
-  text-shadow:0 1px 3px rgba(0,0,0,.55);
-  word-break:keep-all;
+/* 개별 과일은 각자 조금씩 다르게 구른다 */
+.fruit{transform-box:fill-box;transform-origin:center}
+.fruit__body{
+  transform-box:fill-box;transform-origin:center;
+  animation:bl-tumble 13s ease-in-out forwards;
+  animation-delay:calc(var(--i) * -.9s);
 }
 
-/* 꺼내지려는 상태 — 두 가지를 data-pop 으로 전환한다.
-   forward: translateZ. perspective(820px) 때문에 820/(820-140) = 약 1.21배.
-            축이 바닥이라 밑면은 선반에 붙은 채 위·옆으로만 커진다.
-   up     : 예전 방식. 그대로 위로 들어올린다. */
-[data-pop="forward"] .slot:hover .item,
-[data-pop="forward"] .slot:active .item,
-[data-pop="forward"] .slot:focus-within .item{
-  transform:translateZ(140px);
-  box-shadow:0 34px 48px -14px rgba(0,0,0,.85);
+/* 스무디: 과일이 사라지는 동안 차오른다 */
+.juice{
+  transform-box:view-box;transform-origin:210px 440px;
+  animation:bl-fill 13s cubic-bezier(.4,0,.3,1) forwards;
 }
-[data-pop="up"] .slot:hover .item,
-[data-pop="up"] .slot:active .item,
-[data-pop="up"] .slot:focus-within .item{
-  transform:translateY(-42px);
-  box-shadow:0 30px 40px -12px rgba(0,0,0,.82);
+.juice__fill{fill:url(#juiceG)}
+.juice__swirl{
+  fill:rgba(255,255,255,.22);
+  transform-box:view-box;transform-origin:210px 206px;
+  animation:bl-swirl 4.2s linear infinite;
 }
 
-/* 바닥판 */
-.shelf__base{
-  display:block;height:12px;
-  background:linear-gradient(180deg,#223049 0%,#16203350 60%,#0A0F1A 100%);
-  border-top:1px solid rgba(176,206,250,.3);
+.blend-replay{
+  font:inherit;cursor:pointer;
+  padding:9px 20px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid var(--line-strong);
+  color:var(--text-2);font-size:12.5px;font-weight:700;
+  opacity:0;transition:.3s var(--ease);
+  animation:bl-showbtn 13s linear forwards;
 }
-.shelf__plinth{
-  display:block;height:16px;margin:0 14px;
-  border-radius:0 0 8px 8px;
-  background:linear-gradient(180deg,#0C1220 0%,#070B13 100%);
-  border:1px solid rgba(160,195,250,.10);border-top:0;
+.blend-replay:hover{border-color:var(--accent);color:var(--accent-2)}
+
+@keyframes bl-blades{
+  0%,12%   {transform:rotate(0)}
+  28%      {transform:rotate(420deg)}
+  62%      {transform:rotate(2200deg)}
+  86%      {transform:rotate(3600deg)}
+  100%     {transform:rotate(3720deg)}
 }
-.shelf__shadow{
-  display:block;height:40px;margin:6px 24px 0;
-  background:radial-gradient(60% 100% at 50% 0%,rgba(0,0,0,.6) 0%,rgba(0,0,0,0) 72%);
+@keyframes bl-shake{
+  0%,12%             {transform:translate(0,0)}
+  16%,24%,32%,40%,48%,56%,64%,72%{transform:translate(-1.6px,.6px)}
+  20%,28%,36%,44%,52%,60%,68%,76%{transform:translate(1.6px,-.6px)}
+  84%,100%           {transform:translate(0,0)}
 }
+@keyframes bl-grind{
+  /* 날을 축으로 '회전'시키면 병이 세로로 길어 위쪽 과일이 반지름 250px 로
+     돌면서 병 밖으로 나가 잘린다. 실제 믹서는 세로축 기준으로 돌므로
+     2D 에서는 좌우 흔들림 + 날 쪽으로의 수축으로 표현한다. */
+  0%,12%   {transform:translateX(0) scale(1);filter:blur(0);opacity:1}
+  22%      {transform:translateX(-7px) scale(.99);filter:blur(.2px)}
+  32%      {transform:translateX(7px) scale(.96);filter:blur(.45px)}
+  42%      {transform:translateX(-10px) scale(.90);filter:blur(.7px)}
+  52%      {transform:translateX(10px) scale(.80);filter:blur(1.1px)}
+  64%      {transform:translateX(-9px) scale(.62);filter:blur(2px);opacity:.9}
+  76%      {transform:translateX(9px) scale(.40);filter:blur(3.4px);opacity:.6}
+  88%      {transform:translateX(-5px) scale(.16);filter:blur(5px);opacity:.25}
+  95%,100% {transform:translateX(0) scale(.04);filter:blur(6.5px);opacity:0}
+}
+@keyframes bl-tumble{
+  0%,12%  {transform:rotate(0) scale(var(--sc,1))}
+  34%     {transform:rotate(-200deg) scale(calc(var(--sc,1) * .96))}
+  58%     {transform:rotate(340deg) scale(calc(var(--sc,1) * .9))}
+  80%     {transform:rotate(-520deg) scale(calc(var(--sc,1) * .82))}
+  100%    {transform:rotate(900deg) scale(calc(var(--sc,1) * .7))}
+}
+@keyframes bl-fill{
+  0%,14%   {transform:scaleY(0);opacity:0}
+  22%      {transform:scaleY(.08);opacity:1}
+  40%      {transform:scaleY(.30)}
+  62%      {transform:scaleY(.58)}
+  82%      {transform:scaleY(.86)}
+  94%,100% {transform:scaleY(1)}
+}
+@keyframes bl-swirl{
+  0%  {transform:rotate(0) scaleX(1)}
+  50% {transform:rotate(180deg) scaleX(.82)}
+  100%{transform:rotate(360deg) scaleX(1)}
+}
+@keyframes bl-showbtn{
+  0%,90%{opacity:0;pointer-events:none}
+  100%  {opacity:1;pointer-events:auto}
+}
+
+/* 다시 재생: 클래스를 떼었다 붙여 애니메이션을 리셋한다 */
+.blender.is-reset .blades,
+.blender.is-reset .bl-jar,
+.blender.is-reset .fruits,
+.blender.is-reset .fruit__body,
+.blender.is-reset .juice,
+.blender.is-reset .blend-replay{animation:none}
 
 /* --- 고래 캐릭터 (이미지 레이어) ---
    몸통과 물줄기를 두 장으로 나눠 겹친다. 두 이미지는 캔버스 크기가

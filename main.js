@@ -61,6 +61,21 @@
     document.body.appendChild(bar);
   }
 
+  /* ---------- 0b) 믹서기: 다시 갈기 ----------
+     CSS 애니메이션은 한 번 끝나면 멈춘다. 다시 재생하려면 애니메이션을
+     한 프레임 꺼서 초기화한 뒤 되살려야 한다. */
+  const blender = document.querySelector('.blender');
+  const replay = document.querySelector('.blend-replay');
+
+  if (blender && replay) {
+    replay.addEventListener('click', () => {
+      blender.classList.add('is-reset');
+      // 리플로를 강제해 animation:none 이 실제로 반영되게 한다
+      void blender.offsetWidth;
+      blender.classList.remove('is-reset');
+    });
+  }
+
   /* ---------- 0) 수납장: 가로로 넘치면 힌트를 켠다 ---------- */
   const shelf = document.querySelector('.shelf');
   const shelfScroll = document.querySelector('.shelf__scroll');
