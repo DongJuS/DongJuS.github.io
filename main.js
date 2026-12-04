@@ -64,7 +64,8 @@
   /* ---------- 0b) 표지 영상 ----------
      파일이 없거나 코덱이 안 맞으면 영상 레이어를 숨겨 배경만 남긴다.
      모션을 줄이는 설정이면 재생하지 않고 포스터만 보여준다. */
-  const coverVideo = document.querySelector('.cover__video');
+  const coverVideos = document.querySelectorAll('.cover__video');
+  const coverVideo = document.querySelector('.cover__video--main') || document.querySelector('.cover__video');
 
   if (coverVideo) {
     const cover = coverVideo.closest('.cover');
@@ -73,9 +74,8 @@
     if (reduceMotion) {
       // 재생하지 않고 첫 프레임만 정지 화면으로 보여준다.
       // 포스터 파일이 없어도 되도록 영상 자체의 프레임을 쓴다.
-      coverVideo.removeAttribute('autoplay');
+      coverVideos.forEach((el) => { el.removeAttribute('autoplay'); el.pause(); });
       coverVideo.preload = 'auto';
-      coverVideo.pause();
       const showFrame = () => {
         try { coverVideo.currentTime = 0; } catch (e) { /* 아직 탐색 불가 */ }
         reveal();
@@ -89,6 +89,7 @@
       coverVideo.addEventListener('playing', reveal, { once: true });
       coverVideo.addEventListener('loadeddata', () => { if (!coverVideo.paused) reveal(); }, { once: true });
       // 자동재생이 막히는 브라우저가 있어 한 번 더 시도한다
+      coverVideos.forEach((el) => { if (el !== coverVideo) { const p = el.play(); if (p && p.catch) p.catch(() => {}); } });
       const tryPlay = coverVideo.play();
       if (tryPlay && typeof tryPlay.catch === 'function') {
         tryPlay.catch(() => {

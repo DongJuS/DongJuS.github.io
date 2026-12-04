@@ -21,8 +21,12 @@
      파일이 없으면 영상 레이어가 자동으로 숨겨지고 배경만 남습니다. -->
 <section class="cover cover--video" id="top">
   <div class="cover__media" aria-hidden="true">
-    <!-- 포스터를 쓰려면 assets/blend-poster.jpg 를 넣고 poster 속성을 추가하세요 -->
-    <video class="cover__video" autoplay muted loop playsinline preload="metadata">
+    <!-- 뒤: 좌우 여백을 채우는 흐린 배경 (넓은 화면에서만) -->
+    <video class="cover__video cover__video--bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="assets/blend.mp4" type="video/mp4">
+    </video>
+    <!-- 앞: 장면 전체가 보이는 본 영상. 포스터를 쓰려면 poster 속성을 추가하세요 -->
+    <video class="cover__video cover__video--main" autoplay muted loop playsinline preload="metadata">
       <source src="assets/blend.mp4"  type="video/mp4">
     </video>
     <div class="cover__scrim"></div>
