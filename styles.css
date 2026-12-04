@@ -124,6 +124,9 @@ hr{border:0}
 .cover__video{
   width:100%;height:100%;object-fit:cover;
   display:block;
+  /* 원본 영상 하단에 자막이 구워져 있어, 살짝 확대해 화면 밖으로 밀어낸다.
+     기준점을 위쪽으로 당겨 아래쪽이 더 잘리게 한다. */
+  transform:scale(1.22);transform-origin:center 38%;
   opacity:0;transition:opacity .9s var(--ease);
 }
 /* 재생이 실제로 시작된 뒤에만 드러낸다 (깨진 파일이면 계속 숨김) */
@@ -133,7 +136,7 @@ hr{border:0}
 .cover__scrim{
   position:absolute;inset:0;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(8,13,22,.86) 0%,rgba(8,13,22,.42) 34%,rgba(8,13,22,.5) 62%,rgba(8,13,22,.94) 100%),
+    linear-gradient(180deg,rgba(8,13,22,.86) 0%,rgba(8,13,22,.42) 34%,rgba(8,13,22,.58) 68%,rgba(8,13,22,.99) 100%),
     radial-gradient(62% 48% at 50% 46%,rgba(8,13,22,0) 0%,rgba(8,13,22,.55) 100%);
 }
 
